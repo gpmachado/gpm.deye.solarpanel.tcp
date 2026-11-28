@@ -1,0 +1,33 @@
+{
+  "type": "number",
+  "title": {
+    "en": "EV Charge Mode",
+    "nl": "EV Laadmodus",
+    "de": "EV-Lademodus",
+    "fr": "Mode de Charge VE",
+    "it": "Modalità di Ricarica VE",
+    "sv": "EV Laddläge",
+    "no": "EV Lademodus",
+    "es": "Modo de Carga VE",
+    "da": "EV Ladetilstand",
+    "pl": "Tryb Ładowania EV"
+  },
+  "desc": {
+    "en": "Raw value of inverter register 259 (bit field, not documented by Deye)",
+    "nl": "Ruwe waarde van omvormerregister 259 (bitveld, niet gedocumenteerd door Deye)",
+    "de": "Rohwert von Wechselrichter-Register 259 (Bitfeld, von Deye nicht dokumentiert)",
+    "fr": "Valeur brute du registre 259 de l'onduleur (champ de bits, non documenté par Deye)",
+    "it": "Valore grezzo del registro 259 dell'inverter (campo di bit, non documentato da Deye)",
+    "sv": "Råvärde från växelriktarregister 259 (bitfält, ej dokumenterat av Deye)",
+    "no": "Råverdi fra vekselretterregister 259 (bitfelt, ikke dokumentert av Deye)",
+    "es": "Valor bruto del registro 259 del inversor (campo de bits, no documentado por Deye)",
+    "da": "Råværdi fra inverterregister 259 (bitfelt, ikke dokumenteret af Deye)",
+    "pl": "Surowa wartość rejestru 259 falownika (pole bitowe, nieudokumentowane przez Deye)"
+  },
+  "decimals": 0,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": false,
+  "icon": "/assets/icon.svg"
+}

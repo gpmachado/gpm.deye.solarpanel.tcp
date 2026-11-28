@@ -13,7 +13,7 @@ from homey.driver import Driver
 from app.lib.solarman_client import SolarmanClient
 from app.lib import shared_poller as _poller_mod
 from app.lib.capability_map import (
-    build_capabilities, capability_title, BATTERY_CAPS, GRID_METER_CAPS, GRID_CAP_REMAP,
+    build_capabilities, capability_title, BATTERY_CAPS, GRID_METER_CAPS, GRID_PHASE_CAPS, GRID_CAP_REMAP,
     BATTERY_SPLIT_CAP_TITLES, BATTERY_LEGACY_CAP, BATTERY_ENERGY_TITLE,
 )
 
@@ -161,6 +161,9 @@ _BASE_ADVANCED_CAPS: frozenset[str] = frozenset({
     # Grid energy totals (cumulative kWh bought/sold)
     "meter_power.grid_import",
     "meter_power.grid_export",
+    # EV charger limit/mode (3-phase hybrids, registers 259-260) — only with a Deye EV charger
+    "measure_power.ev_limit",
+    "ev_charge_mode",
 })
 
 _STRING_OPTIONAL_CAPS: frozenset[str] = frozenset({
@@ -671,6 +674,8 @@ def plan_device_capabilities(model_id: str, active_values: dict | None, advanced
     if not advanced:
         inverter_caps = [c for c in inverter_caps if c not in advanced_caps]
         inverter_opts = {k: v for k, v in inverter_opts.items() if k not in advanced_caps}
+        grid_caps_raw = [c for c in grid_caps_raw if c not in GRID_PHASE_CAPS]
+        grid_opts_raw = {k: v for k, v in grid_opts_raw.items() if k not in GRID_PHASE_CAPS}
 
     # NOTE: PV string / AC connection Voltage+Current (PV_DETAIL_CAPS,
     # AC_DETAIL_CAPS) are paired normally like any other capability —

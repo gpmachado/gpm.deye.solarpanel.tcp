@@ -115,6 +115,54 @@ _CAPABILITY_TITLES: dict[str, dict[str, str]] = {
         'nl': 'Afgenomen Energie', 'no': 'Importert Nettenergi', 'pl': 'Energia Importowana z Sieci',
         'sv': 'Importerad Nätenergi',
     },
+    'EV Charge Limit': {
+        'en': 'EV Charge Limit', 'da': 'EV Ladegrænse', 'de': 'EV-Ladelimit',
+        'es': 'Límite de Carga VE', 'fr': 'Limite de Charge VE', 'it': 'Limite di Ricarica VE',
+        'nl': 'EV Laadlimiet', 'no': 'EV Ladegrense', 'pl': 'Limit Ładowania EV',
+        'sv': 'EV Laddgräns',
+    },
+    'EV Charge Mode': {
+        'en': 'EV Charge Mode', 'da': 'EV Ladetilstand', 'de': 'EV-Lademodus',
+        'es': 'Modo de Carga VE', 'fr': 'Mode de Charge VE', 'it': 'Modalità di Ricarica VE',
+        'nl': 'EV Laadmodus', 'no': 'EV Lademodus', 'pl': 'Tryb Ładowania EV',
+        'sv': 'EV Laddläge',
+    },
+    'Grid L1 Power': {
+        'en': 'Grid L1 Power', 'da': 'Net L1 Effekt', 'de': 'Netz L1 Leistung',
+        'es': 'Potencia de Red L1', 'fr': 'Puissance Réseau L1', 'it': 'Potenza di Rete L1',
+        'nl': 'Net L1 Vermogen', 'no': 'Nett L1 Effekt', 'pl': 'Moc Sieci L1',
+        'sv': 'Nät L1 Effekt',
+    },
+    'Grid L1 Current (CT)': {
+        'en': 'Grid L1 Current (CT)', 'da': 'Net L1 Strøm (CT)', 'de': 'Netz L1 Strom (CT)',
+        'es': 'Corriente de Red L1 (CT)', 'fr': 'Courant Réseau L1 (CT)', 'it': 'Corrente di Rete L1 (CT)',
+        'nl': 'Net L1 Stroom (CT)', 'no': 'Nett L1 Strøm (CT)', 'pl': 'Prąd Sieci L1 (CT)',
+        'sv': 'Nät L1 Ström (CT)',
+    },
+    'Grid L2 Power': {
+        'en': 'Grid L2 Power', 'da': 'Net L2 Effekt', 'de': 'Netz L2 Leistung',
+        'es': 'Potencia de Red L2', 'fr': 'Puissance Réseau L2', 'it': 'Potenza di Rete L2',
+        'nl': 'Net L2 Vermogen', 'no': 'Nett L2 Effekt', 'pl': 'Moc Sieci L2',
+        'sv': 'Nät L2 Effekt',
+    },
+    'Grid L2 Current (CT)': {
+        'en': 'Grid L2 Current (CT)', 'da': 'Net L2 Strøm (CT)', 'de': 'Netz L2 Strom (CT)',
+        'es': 'Corriente de Red L2 (CT)', 'fr': 'Courant Réseau L2 (CT)', 'it': 'Corrente di Rete L2 (CT)',
+        'nl': 'Net L2 Stroom (CT)', 'no': 'Nett L2 Strøm (CT)', 'pl': 'Prąd Sieci L2 (CT)',
+        'sv': 'Nät L2 Ström (CT)',
+    },
+    'Grid L3 Power': {
+        'en': 'Grid L3 Power', 'da': 'Net L3 Effekt', 'de': 'Netz L3 Leistung',
+        'es': 'Potencia de Red L3', 'fr': 'Puissance Réseau L3', 'it': 'Potenza di Rete L3',
+        'nl': 'Net L3 Vermogen', 'no': 'Nett L3 Effekt', 'pl': 'Moc Sieci L3',
+        'sv': 'Nät L3 Effekt',
+    },
+    'Grid L3 Current (CT)': {
+        'en': 'Grid L3 Current (CT)', 'da': 'Net L3 Strøm (CT)', 'de': 'Netz L3 Strom (CT)',
+        'es': 'Corriente de Red L3 (CT)', 'fr': 'Courant Réseau L3 (CT)', 'it': 'Corrente di Rete L3 (CT)',
+        'nl': 'Net L3 Stroom (CT)', 'no': 'Nett L3 Strøm (CT)', 'pl': 'Prąd Sieci L3 (CT)',
+        'sv': 'Nät L3 Ström (CT)',
+    },
     'Grid Power': {
         'en': 'Grid Power', 'da': 'Neteffekt', 'de': 'Netzleistung',
         'es': 'Potencia de Red', 'fr': 'Puissance Réseau', 'it': 'Potenza di Rete',
@@ -329,6 +377,17 @@ def capability_title(english_title: str) -> dict[str, str]:
 # Ordered by specificity. First match wins.
 # (regex_pattern, homey_capability_id, english_title)
 _NAME_RULES: list[tuple[str, str, str]] = [
+    # EV charger (3-phase hybrids, holding registers 259-260) and per-phase grid
+    # power / external CT current — before the generic grid/L1/power rules, which
+    # would map them onto Total Grid Power or the inverter's own L1-L3 current.
+    (r'\bev\b.+(?:max|limit).+power',            'measure_power.ev_limit', 'EV Charge Limit'),
+    (r'\bev\b.+charge.+mode',                    'ev_charge_mode',         'EV Charge Mode'),
+    (r'^grid\s+l1\s+power$',                  'measure_power.grid_l1', 'Grid L1 Power'),
+    (r'^grid\s+l2\s+power$',                  'measure_power.grid_l2', 'Grid L2 Power'),
+    (r'^grid\s+l3\s+power$',                  'measure_power.grid_l3', 'Grid L3 Power'),
+    (r'^external\s+ct\s+l1\s+current$',      'measure_current.ct_l1', 'Grid L1 Current (CT)'),
+    (r'^external\s+ct\s+l2\s+current$',      'measure_current.ct_l2', 'Grid L2 Current (CT)'),
+    (r'^external\s+ct\s+l3\s+current$',      'measure_current.ct_l3', 'Grid L3 Current (CT)'),
     # PV channel power
     (r'\bpv1\b.+power|power.+\bpv1\b',        'measure_power.pv1',     'PV1 Power'),
     (r'\bpv2\b.+power|power.+\bpv2\b',        'measure_power.pv2',     'PV2 Power'),
@@ -542,6 +601,15 @@ GRID_METER_CAPS: frozenset[str] = frozenset({
     "meter_power.grid_import",
     "meter_power.grid_export",
     "measure_power.grid",
+    "measure_power.grid_l1", "measure_power.grid_l2", "measure_power.grid_l3",
+    "measure_current.ct_l1", "measure_current.ct_l2", "measure_current.ct_l3",
+})
+
+# Per-phase grid values (3-phase hybrids): only useful with a 3-phase CT setup, e.g.
+# keeping each phase under the main fuse — advanced at pairing, added by Restore.
+GRID_PHASE_CAPS: frozenset[str] = frozenset({
+    "measure_power.grid_l1", "measure_power.grid_l2", "measure_power.grid_l3",
+    "measure_current.ct_l1", "measure_current.ct_l2", "measure_current.ct_l3",
 })
 
 # Remap from internal cap IDs to the names expected by Homey Energy for a cumulative sensor.

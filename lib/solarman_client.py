@@ -22,6 +22,15 @@ MAX_REGISTERS_PER_REQUEST = 125  # Request the full JSON-defined range per call.
                                   # smaller chunks (e.g. 50) cause the logger to return even
                                   # fewer registers (e.g. 7) than a large request (~58).
 
+# Requests marked "optional": true in a definition (registers some units may not
+# answer, e.g. the EV charger block 259-260): one try per poll, a failure doesn't fail
+# the poll, and after this many failures in a row the block is skipped until the app
+# restarts — a unit without it isn't slowed down by retries on every poll.
+OPTIONAL_MAX_FAILURES = 3
+# (logger serial, start, end) → consecutive failures. Module-level so it survives the
+# poller rebuilding its client after an error; cleared by an app restart.
+_optional_failures: dict[tuple[int, int, int], int] = {}
+
 
 class SolarmanClient:
 
@@ -97,9 +106,14 @@ class SolarmanClient:
                 start = request["start"]
                 end = request["end"]
                 mb_fc = request["mb_functioncode"]
+                optional = bool(request.get("optional"))
+                key = (self._serial, start, end)
+                if optional and _optional_failures.get(key, 0) >= OPTIONAL_MAX_FAILURES:
+                    continue
+                attempts = 1 if optional else QUERY_RETRY_ATTEMPTS
 
                 success = False
-                for attempt in range(QUERY_RETRY_ATTEMPTS):
+                for attempt in range(attempts):
                     try:
                         await self._connect()
                         await self._send_request(params, start, end, mb_fc)
@@ -108,13 +122,22 @@ class SolarmanClient:
                     except Exception as e:
                         # debug: the final failure is reported once by the poller/device.
                         log.debug(
-                            f"Query [{start:#x}-{end:#x}] attempt {attempt + 1}/{QUERY_RETRY_ATTEMPTS} "
+                            f"Query [{start:#x}-{end:#x}] attempt {attempt + 1}/{attempts} "
                             f"failed: {type(e).__name__}: {e}"
                         )
                         await self._disconnect()
-                        if attempt < QUERY_RETRY_ATTEMPTS - 1:
+                        if attempt < attempts - 1:
                             await asyncio.sleep(_RETRY_SLEEP_S)
 
+                if optional:
+                    if success:
+                        _optional_failures.pop(key, None)
+                    else:
+                        _optional_failures[key] = n = _optional_failures.get(key, 0) + 1
+                        if n >= OPTIONAL_MAX_FAILURES:
+                            log.warning(f"Optional registers [{start}-{end}] not answered "
+                                        f"{n}x in a row — no longer read until the app restarts")
+                    continue
                 if not success:
                     raise ConnectionError(f"Failed to query registers [{start:#x}-{end:#x}] after {QUERY_RETRY_ATTEMPTS} attempts")
 

@@ -303,6 +303,72 @@ def test_daily_counters_reset_at_local_midnight():
         local_time.datetime = real_datetime
 
 
+def test_ev_and_grid_phase_sensors_get_their_own_capabilities():
+    # Issue #9: per-phase grid power and CT currents must not land on Total Grid Power
+    # or the inverter's own L1-L3 current (first sensor per capability wins).
+    for model in ("deye_sg01hp3", "deye_sg04lp3"):
+        sensors = [s for g in load_definition(model)["parameters"] for s in g["items"]]
+        cap = get_sensor_capability_map(sensors)
+        assert cap["Total Grid Power"] == "measure_power.grid"
+        assert cap["Current L1"] == "measure_current.l1"
+        for n in (1, 2, 3):
+            assert cap[f"Grid L{n} Power"] == f"measure_power.grid_l{n}"
+            assert cap[f"External CT L{n} Current"] == f"measure_current.ct_l{n}"
+        assert cap["EV Max Charge Power"] == "measure_power.ev_limit"
+        assert cap["EV Charge Mode"] == "ev_charge_mode"
+    # SUN-20K-SG01HP3 dump (forum #36): 9 + 0 + 3 W = Total Grid Power 12 W.
+    regs = {622: 9, 623: 0, 624: 3, 625: 12, 613: 203, 614: 116, 615: 37, 259: 0x5A01, 260: 10000, 586: 1250}
+    v = parse(load_definition("deye_sg01hp3"), regs)
+    assert (v["Grid L1 Power"], v["Grid L2 Power"], v["Grid L3 Power"]) == (9, 0, 3)
+    assert round(v["External CT L1 Current"], 2) == 2.03
+    assert v["EV Max Charge Power"] == 10000 and v["EV Charge Mode"] == 0x5A01
+    assert parse(load_definition("deye_sg01hp3"), {622: 0x10000 - 500, 586: 1250})["Grid L1 Power"] == -500
+
+
+def test_grid_phase_and_ev_caps_are_advanced():
+    basic = plan_device_capabilities("deye_sg01hp3", None, advanced=False)
+    full = plan_device_capabilities("deye_sg01hp3", None, advanced=True)
+    phase = {f"measure_power.grid_l{n}" for n in (1, 2, 3)} | {f"measure_current.ct_l{n}" for n in (1, 2, 3)}
+    ev = {"measure_power.ev_limit", "ev_charge_mode"}
+    assert not (phase | ev) & set(basic["grid_meter"]["caps"] + basic["inverter"]["caps"])
+    assert phase <= set(full["grid_meter"]["caps"]) and not phase & set(full["inverter"]["caps"])
+    assert ev <= set(full["inverter"]["caps"])
+    assert full["grid_meter"]["opts"]["measure_power.grid_l1"]["title"]["en"] == "Grid L1 Power"
+    # Models without these registers are unchanged.
+    for model in ("deye_string", "deye_hybrid", "deye_micro"):
+        caps = {c for d in plan_device_capabilities(model, None, advanced=True).values() for c in d["caps"]}
+        assert not (phase | ev) & caps, model
+
+
+def test_optional_request_never_fails_the_poll():
+    # 259-260 (EV charger) may be missing on some units: one try per poll, the rest
+    # of the poll goes on, and after 3 failures in a row the block isn't read again.
+    from app.lib import solarman_client as sc
+    calls = []
+
+    class Client(sc.SolarmanClient):
+        async def _connect(self):
+            self._modbus = object()
+        async def _disconnect(self):
+            self._modbus = None
+        async def _send_request(self, params, start, end, fc):
+            calls.append(start)
+            if start == 259:
+                raise TimeoutError("no answer")
+            params.parse([0] * (end - start + 1), start, end - start + 1)
+
+    c = Client("h", 4242)
+    c._parameter_definition = {"requests": [
+        {"start": 259, "end": 260, "mb_functioncode": 3, "optional": True},
+        {"start": 625, "end": 625, "mb_functioncode": 3}],
+        "parameters": [{"group": "g", "items": [
+            {"name": "Total Grid Power", "rule": 2, "scale": 1, "registers": [625]}]}]}
+    for _ in range(5):
+        assert "Total Grid Power" in asyncio.run(c.read_all())
+    assert calls.count(259) == sc.OPTIONAL_MAX_FAILURES and calls.count(625) == 5
+    sc._optional_failures.clear()
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for t in tests:
