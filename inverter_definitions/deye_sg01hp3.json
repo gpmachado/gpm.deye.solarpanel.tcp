@@ -1,12 +1,6 @@
 {
   "requests": [
     {
-      "start": 259,
-      "end": 260,
-      "mb_functioncode": 3,
-      "optional": true
-    },
-    {
       "start": 3,
       "end": 89,
       "mb_functioncode": 3
@@ -40,6 +34,13 @@
       "start": 672,
       "end": 679,
       "mb_functioncode": 3
+    }
+,
+    {
+      "start": 259,
+      "end": 260,
+      "mb_functioncode": 3,
+      "optional": true
     }
   ],
   "parameters": [
@@ -1238,6 +1239,9 @@
           "registers": [
             260
           ],
+          "validation": {
+            "max": 30000
+          },
           "icon": "mdi:ev-station"
         },
         {
@@ -1250,6 +1254,9 @@
           "registers": [
             259
           ],
+          "validation": {
+            "max": 65534
+          },
           "icon": "mdi:ev-station"
         }
       ]

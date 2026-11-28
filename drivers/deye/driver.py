@@ -106,6 +106,9 @@ _CAP_ICONS_COMMON: dict[str, str] = {
     "battery_charging_state":        f"{_ASSETS}/battery_charging.svg",
     "alarm_generic":                 f"{_ASSETS}/grid_available.svg",
     "fault_description":             f"{_ASSETS}/fault_alarm_detail.svg",
+    "measure_power.grid_l1":         f"{_ASSETS}/grid_power.svg",
+    "measure_power.grid_l2":         f"{_ASSETS}/grid_power.svg",
+    "measure_power.grid_l3":         f"{_ASSETS}/grid_power.svg",
 }
 
 # measure_power icon differs per device type

@@ -323,6 +323,9 @@ def test_ev_and_grid_phase_sensors_get_their_own_capabilities():
     assert round(v["External CT L1 Current"], 2) == 2.03
     assert v["EV Max Charge Power"] == 10000 and v["EV Charge Mode"] == 0x5A01
     assert parse(load_definition("deye_sg01hp3"), {622: 0x10000 - 500, 586: 1250})["Grid L1 Power"] == -500
+    # A unit without an EV charger may answer 0xFFFF: dropped, not shown as 65535 W.
+    v = parse(load_definition("deye_sg01hp3"), {259: 0xFFFF, 260: 0xFFFF, 586: 1250})
+    assert "EV Max Charge Power" not in v and "EV Charge Mode" not in v
 
 
 def test_grid_phase_and_ev_caps_are_advanced():
