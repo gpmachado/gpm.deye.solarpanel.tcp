@@ -133,5 +133,8 @@
   },
   "1.4.21": {
     "en": "Deye 3-phase hybrids (HV SG01HP3 and LV SG04LP3): new optional sensors for grid power and CT current per phase (L1-L3), and the EV charger limit and mode from a Deye EV charger. Read only. To add them to an existing device, use Restore capabilities on the inverter and on the grid meter. A unit that does not answer the EV registers keeps polling normally. Daily energy reset at local midnight is more robust: a time zone stored on a Homey that later moved is no longer used, and a failed save no longer skips the reset."
+  },
+  "1.4.22": {
+    "en": "Deye 3-phase hybrids: AC Output Power now shows the total of the three phases instead of phase L1 only. New optional sensors Inverter L1-L3 Power (signed: negative when a phase takes power in) - add them with Restore capabilities on the inverter. EV Charge Limit no longer freezes after a few failed reads: the EV registers are retried every 10 polls. EV values read as 0xFFFF on units without a Deye EV charger are no longer shown as 65535 W. Grid L1-L3 Power now have the grid power icon."
   }
 }
