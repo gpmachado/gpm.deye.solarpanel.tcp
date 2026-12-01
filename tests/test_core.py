@@ -345,9 +345,11 @@ def test_grid_phase_and_ev_caps_are_advanced():
 
 def test_optional_request_never_fails_the_poll():
     # 259-260 (EV charger) may be missing on some units: one try per poll, the rest
-    # of the poll goes on, and after 3 failures in a row the block isn't read again.
+    # of the poll goes on, and after 3 failures in a row it's tried every 10 polls —
+    # not abandoned for good (1.4.21 froze EV Charge Limit after a busy-stick night).
     from app.lib import solarman_client as sc
     calls = []
+    answers = {"259": False}
 
     class Client(sc.SolarmanClient):
         async def _connect(self):
@@ -356,7 +358,7 @@ def test_optional_request_never_fails_the_poll():
             self._modbus = None
         async def _send_request(self, params, start, end, fc):
             calls.append(start)
-            if start == 259:
+            if start == 259 and not answers["259"]:
                 raise TimeoutError("no answer")
             params.parse([0] * (end - start + 1), start, end - start + 1)
 
@@ -369,7 +371,46 @@ def test_optional_request_never_fails_the_poll():
     for _ in range(5):
         assert "Total Grid Power" in asyncio.run(c.read_all())
     assert calls.count(259) == sc.OPTIONAL_MAX_FAILURES and calls.count(625) == 5
+    # Polls 4-12 skip it; poll 13 tries again (still failing), poll 23 again — answers.
+    for _ in range(8):
+        asyncio.run(c.read_all())
+    assert calls.count(259) == sc.OPTIONAL_MAX_FAILURES + 1
+    answers["259"] = True
+    for _ in range(10):
+        asyncio.run(c.read_all())
+    assert calls.count(259) == sc.OPTIONAL_MAX_FAILURES + 2
+    asyncio.run(c.read_all())                   # back to every poll
+    assert calls.count(259) == sc.OPTIONAL_MAX_FAILURES + 3
     sc._optional_failures.clear()
+    sc._optional_skipped.clear()
+
+
+def test_three_phase_ac_output_is_the_total():
+    # Before 1.4.22 AC Output Power took Inverter L1 Power (first match). Stemacone's
+    # SUN-20K-SG01HP3 dump: 633-635 = 1369 / 105 / 131 W, 636 = 1605 W.
+    from app.drivers.deye.device import _with_phase_total
+    for model in ("deye_sg01hp3", "deye_sg04lp3"):
+        sensors = [s for g in load_definition(model)["parameters"] for s in g["items"]]
+        cap = get_sensor_capability_map(sensors)
+        assert cap["Inverter Power"] == "measure_power"
+        for n in (1, 2, 3):
+            assert cap[f"Inverter L{n} Power"] == f"measure_power.inverter_l{n}"
+    regs = {633: 1369, 634: 105, 635: 131, 636: 1605, 586: 1250}
+    v = parse(load_definition("deye_sg01hp3"), regs)
+    assert v["Inverter Power"] == 1605 == _with_phase_total(v)["Inverter Power"]
+    # Signed: a phase taking power in reads negative.
+    assert parse(load_definition("deye_sg01hp3"), {633: 0x10000 - 800, 586: 1250})["Inverter L1 Power"] == -800
+    # A 50 kW HV model at 40 kW: 636 alone wraps (16-bit); the phase sum doesn't.
+    v = parse(load_definition("deye_sg01hp3"), {633: 13300, 634: 13300, 635: 13400,
+                                                 636: 40000 & 0xFFFF, 586: 1250})
+    assert v["Inverter Power"] < 0 and _with_phase_total(v)["Inverter Power"] == 40000
+    assert _with_phase_total({"Inverter Power": 5}) == {"Inverter Power": 5}
+    # Single-phase hybrid keeps its AC Output Power source (no dump to confirm 175 yet).
+    hybrid = get_sensor_capability_map(
+        [s for g in load_definition("deye_hybrid")["parameters"] for s in g["items"]])
+    assert [k for k, c in hybrid.items() if c == "measure_power"] == ["Inverter Output L1 Power"]
+    plan = plan_device_capabilities("deye_sg01hp3", None, advanced=False)["inverter"]["caps"]
+    assert "measure_power" in plan and not any(c.startswith("measure_power.inverter_l") for c in plan)
 
 
 if __name__ == "__main__":

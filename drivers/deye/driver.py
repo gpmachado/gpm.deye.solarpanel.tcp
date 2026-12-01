@@ -164,6 +164,8 @@ _BASE_ADVANCED_CAPS: frozenset[str] = frozenset({
     # Grid energy totals (cumulative kWh bought/sold)
     "meter_power.grid_import",
     "meter_power.grid_export",
+    # Signed output power per phase (3-phase hybrids, 633-635; - = taking power in)
+    "measure_power.inverter_l1", "measure_power.inverter_l2", "measure_power.inverter_l3",
     # EV charger limit/mode (3-phase hybrids, registers 259-260) — only with a Deye EV charger
     "measure_power.ev_limit",
     "ev_charge_mode",

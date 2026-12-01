@@ -610,7 +610,7 @@
           "icon": "mdi:home-lightning-bolt"
         },
         {
-          "name": "Inverter L1 Power",
+          "name": "Inverter Output L1 Power",
           "class": "power",
           "state_class": "measurement",
           "uom": "W",
@@ -622,7 +622,7 @@
           "icon": "mdi:home-lightning-bolt"
         },
         {
-          "name": "Inverter L2 Power",
+          "name": "Inverter Output L2 Power",
           "class": "power",
           "state_class": "measurement",
           "uom": "W",

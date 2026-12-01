@@ -107,6 +107,22 @@ def _to_int(val, default: int) -> int:
         return default
 
 
+_INVERTER_PHASE_POWER = ("Inverter L1 Power", "Inverter L2 Power", "Inverter L3 Power")
+
+
+def _with_phase_total(values: dict) -> dict:
+    """3-phase hybrids: AC Output Power comes from register 636, the low word of a
+    32-bit total that wraps above 32.7 kW (35-50 kW HV models). The three 16-bit phase
+    powers don't, so their sum replaces it when all three are there. Copy — the dict
+    is shared with the battery and grid meter devices of the same logger."""
+    if "Inverter Power" not in values:
+        return values
+    phases = [values.get(k) for k in _INVERTER_PHASE_POWER]
+    if not all(isinstance(p, (int, float)) for p in phases):
+        return values
+    return {**values, "Inverter Power": sum(phases)}
+
+
 class DeyeDevice(Device):
 
     _sensor_cap_map: dict = {}
@@ -863,6 +879,7 @@ class DeyeDevice(Device):
             self._is_unavailable = False
             await self.set_available()
 
+        values = _with_phase_total(values)
         self._last_values = values
 
         for sensor_name, cap_id in self._sensor_cap_map.items():

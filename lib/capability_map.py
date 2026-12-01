@@ -163,6 +163,24 @@ _CAPABILITY_TITLES: dict[str, dict[str, str]] = {
         'nl': 'Net L3 Stroom (CT)', 'no': 'Nett L3 Strøm (CT)', 'pl': 'Prąd Sieci L3 (CT)',
         'sv': 'Nät L3 Ström (CT)',
     },
+    'Inverter L1 Power': {
+        'en': 'Inverter L1 Power', 'da': 'Inverter L1 Effekt', 'de': 'Wechselrichter L1 Leistung',
+        'es': 'Potencia Inversor L1', 'fr': 'Puissance Onduleur L1', 'it': 'Potenza Inverter L1',
+        'nl': 'Omvormer L1 Vermogen', 'no': 'Vekselretter L1 Effekt', 'pl': 'Moc Falownika L1',
+        'sv': 'Växelriktare L1 Effekt',
+    },
+    'Inverter L2 Power': {
+        'en': 'Inverter L2 Power', 'da': 'Inverter L2 Effekt', 'de': 'Wechselrichter L2 Leistung',
+        'es': 'Potencia Inversor L2', 'fr': 'Puissance Onduleur L2', 'it': 'Potenza Inverter L2',
+        'nl': 'Omvormer L2 Vermogen', 'no': 'Vekselretter L2 Effekt', 'pl': 'Moc Falownika L2',
+        'sv': 'Växelriktare L2 Effekt',
+    },
+    'Inverter L3 Power': {
+        'en': 'Inverter L3 Power', 'da': 'Inverter L3 Effekt', 'de': 'Wechselrichter L3 Leistung',
+        'es': 'Potencia Inversor L3', 'fr': 'Puissance Onduleur L3', 'it': 'Potenza Inverter L3',
+        'nl': 'Omvormer L3 Vermogen', 'no': 'Vekselretter L3 Effekt', 'pl': 'Moc Falownika L3',
+        'sv': 'Växelriktare L3 Effekt',
+    },
     'Grid Power': {
         'en': 'Grid Power', 'da': 'Neteffekt', 'de': 'Netzleistung',
         'es': 'Potencia de Red', 'fr': 'Puissance Réseau', 'it': 'Potenza di Rete',
@@ -377,14 +395,18 @@ def capability_title(english_title: str) -> dict[str, str]:
 # Ordered by specificity. First match wins.
 # (regex_pattern, homey_capability_id, english_title)
 _NAME_RULES: list[tuple[str, str, str]] = [
-    # EV charger (3-phase hybrids, holding registers 259-260) and per-phase grid
-    # power / external CT current — before the generic grid/L1/power rules, which
-    # would map them onto Total Grid Power or the inverter's own L1-L3 current.
+    # EV charger (3-phase hybrids, holding registers 259-260), per-phase grid power /
+    # external CT current and per-phase inverter power — before the generic rules,
+    # which would map them onto Total Grid Power, the inverter's own L1-L3 current or
+    # AC Output Power (which showed phase L1 only before 1.4.22).
     (r'\bev\b.+(?:max|limit).+power',            'measure_power.ev_limit', 'EV Charge Limit'),
     (r'\bev\b.+charge.+mode',                    'ev_charge_mode',         'EV Charge Mode'),
     (r'^grid\s+l1\s+power$',                  'measure_power.grid_l1', 'Grid L1 Power'),
     (r'^grid\s+l2\s+power$',                  'measure_power.grid_l2', 'Grid L2 Power'),
     (r'^grid\s+l3\s+power$',                  'measure_power.grid_l3', 'Grid L3 Power'),
+    (r'^inverter\s+l1\s+power$',               'measure_power.inverter_l1', 'Inverter L1 Power'),
+    (r'^inverter\s+l2\s+power$',               'measure_power.inverter_l2', 'Inverter L2 Power'),
+    (r'^inverter\s+l3\s+power$',               'measure_power.inverter_l3', 'Inverter L3 Power'),
     (r'^external\s+ct\s+l1\s+current$',      'measure_current.ct_l1', 'Grid L1 Current (CT)'),
     (r'^external\s+ct\s+l2\s+current$',      'measure_current.ct_l2', 'Grid L2 Current (CT)'),
     (r'^external\s+ct\s+l3\s+current$',      'measure_current.ct_l3', 'Grid L3 Current (CT)'),

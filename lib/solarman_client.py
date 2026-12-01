@@ -24,12 +24,16 @@ MAX_REGISTERS_PER_REQUEST = 125  # Request the full JSON-defined range per call.
 
 # Requests marked "optional": true in a definition (registers some units may not
 # answer, e.g. the EV charger block 259-260): one try per poll, a failure doesn't fail
-# the poll, and after this many failures in a row the block is skipped until the app
-# restarts — a unit without it isn't slowed down by retries on every poll.
+# the poll, and after this many failures in a row the block is only tried once every
+# OPTIONAL_RETRY_EVERY polls — a unit without it isn't slowed down on every poll, and
+# a block that failed on a busy stick (two local clients) comes back within minutes
+# instead of freezing its values until the app restarts (1.4.21, issue #9).
 OPTIONAL_MAX_FAILURES = 3
-# (logger serial, start, end) → consecutive failures. Module-level so it survives the
-# poller rebuilding its client after an error; cleared by an app restart.
+OPTIONAL_RETRY_EVERY = 10
+# (logger serial, start, end) → consecutive failures / polls skipped since the last
+# try. Module-level so they survive the poller rebuilding its client after an error.
 _optional_failures: dict[tuple[int, int, int], int] = {}
+_optional_skipped: dict[tuple[int, int, int], int] = {}
 
 
 class SolarmanClient:
@@ -109,7 +113,11 @@ class SolarmanClient:
                 optional = bool(request.get("optional"))
                 key = (self._serial, start, end)
                 if optional and _optional_failures.get(key, 0) >= OPTIONAL_MAX_FAILURES:
-                    continue
+                    skipped = _optional_skipped.get(key, 0) + 1
+                    if skipped < OPTIONAL_RETRY_EVERY:
+                        _optional_skipped[key] = skipped
+                        continue
+                    _optional_skipped.pop(key, None)  # backed off long enough: one try
                 attempts = 1 if optional else QUERY_RETRY_ATTEMPTS
 
                 success = False
@@ -131,12 +139,14 @@ class SolarmanClient:
 
                 if optional:
                     if success:
-                        _optional_failures.pop(key, None)
+                        if _optional_failures.pop(key, 0) >= OPTIONAL_MAX_FAILURES:
+                            log.info(f"Optional registers [{start}-{end}] answered again")
                     else:
                         _optional_failures[key] = n = _optional_failures.get(key, 0) + 1
-                        if n >= OPTIONAL_MAX_FAILURES:
+                        if n == OPTIONAL_MAX_FAILURES:  # once, not on every retry
                             log.warning(f"Optional registers [{start}-{end}] not answered "
-                                        f"{n}x in a row — no longer read until the app restarts")
+                                        f"{n}x in a row — now tried every "
+                                        f"{OPTIONAL_RETRY_EVERY} polls")
                     continue
                 if not success:
                     raise ConnectionError(f"Failed to query registers [{start:#x}-{end:#x}] after {QUERY_RETRY_ATTEMPTS} attempts")
