@@ -9,6 +9,7 @@ Protocol reference: jmccrohan/pysolarmanv5 (MIT License).
 
 import asyncio
 import logging
+import random
 import socket
 import struct
 
@@ -20,6 +21,7 @@ _V5_START       = 0xA5
 _V5_END         = 0x15
 _V5_CTRL_REQ    = struct.pack("<H", 0x4510)   # request control code
 _V5_CTRL_RESP   = struct.pack("<H", 0x1510)   # expected response control code
+_MAX_STRAY_FRAMES = 10   # frames not for us (heartbeats, other clients' replies) per read
 
 # ── CRC-16/Modbus ─────────────────────────────────────────────────────────────
 
@@ -167,7 +169,9 @@ class V5Transport:
         self.slave   = slave
         self.timeout = timeout
 
-        self._seq    = 0
+        # Random start, like pysolarmanv5: every connection starting at 1 made our
+        # sequence numbers match another client's replies far more often than 1/256.
+        self._seq    = random.randrange(256)
         self._reader: asyncio.StreamReader | None = None
         self._writer: asyncio.StreamWriter | None = None
 
@@ -214,18 +218,23 @@ class V5Transport:
         self._writer.write(v5_frame)
         await asyncio.wait_for(self._writer.drain(), timeout=self.timeout)
 
-        # Read full V5 response frame
-        response = await self._read_v5_frame()
+        # Read full V5 response frame (ours: replies to other clients are skipped)
+        response = await self._read_v5_frame(seq)
         modbus_resp = _parse_v5_response(response, seq)
         regs = _parse_modbus_registers(modbus_resp, count)
         _LOGGER.debug("read fc=%d [0x%04X-0x%04X] %d regs -> %d regs (seq %d)",
                       fc, start, start + count - 1, count, len(regs), seq)
         return regs
 
-    async def _read_v5_frame(self) -> bytes:
-        """Read one complete V5 frame from the stream.
-        Skips any non-data frames the logger might push (e.g. heartbeat)."""
-        for _ in range(5):
+    async def _read_v5_frame(self, seq: int) -> bytes:
+        """Read the V5 data frame that answers request `seq`.
+
+        Skips frames that aren't ours: heartbeats and other control codes, and data
+        replies with another sequence number. An LSW3 stick passes the replies to
+        other clients (e.g. the Solarman cloud) to every open connection; treating
+        those as errors cost a reconnect and 3 s per frame, and three in a row
+        failed the whole poll — 1.5-4.5 min stalls on a SUN-20K-SG01HP3 (issue #9)."""
+        for _ in range(_MAX_STRAY_FRAMES):
             # Read fixed-size header (11 bytes)
             header = await asyncio.wait_for(
                 self._reader.readexactly(11), timeout=self.timeout
@@ -241,13 +250,17 @@ class V5Transport:
             frame = header + rest
 
             ctrl = frame[3:5]
-            if ctrl == _V5_CTRL_RESP:
-                return frame
+            if ctrl != _V5_CTRL_RESP:
+                # Heartbeat / handshake / other — skip silently
+                _LOGGER.debug("V5Transport: skipped ctrl=%s frame", ctrl.hex())
+                continue
+            if frame[5] != seq & 0xFF:
+                _LOGGER.debug("V5Transport: skipped reply seq %d (waiting for %d)",
+                              frame[5], seq & 0xFF)
+                continue
+            return frame
 
-            # Heartbeat / handshake / other — skip silently
-            _LOGGER.debug("V5Transport: skipped ctrl=%s frame", ctrl.hex())
-
-        raise TimeoutError("No V5 data response received after 5 frames")
+        raise TimeoutError(f"No V5 reply for seq {seq & 0xFF} in {_MAX_STRAY_FRAMES} frames")
 
     # ── helpers ───────────────────────────────────────────────────────────────
 

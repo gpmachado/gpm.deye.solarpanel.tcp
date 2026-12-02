@@ -413,6 +413,60 @@ def test_three_phase_ac_output_is_the_total():
     assert "measure_power" in plan and not any(c.startswith("measure_power.inverter_l") for c in plan)
 
 
+def test_grid_lost_from_phase_voltages():
+    # Issue #10, SUN-20K-SG01HP3 grid cut: 89 reads 0xFFFF, voltages went to 0 V at the
+    # first poll after the cut and back to ~235 V right after the breaker went on.
+    from app.drivers.deye.device import _grid_available_from
+    v = parse(load_definition("deye_sg01hp3"), {598: 2350, 599: 2340, 600: 2360, 586: 1250})
+    assert _grid_available_from(v, True) is True
+    cut = {"Grid Voltage L1": 0, "Grid Voltage L2": 0, "Grid Voltage L3": 0}
+    assert _grid_available_from(cut, True) is False
+    # One phase gone isn't a cut; sagging between the thresholds changes nothing.
+    assert _grid_available_from({**cut, "Grid Voltage L2": 231}, True) is True
+    sag = {"Grid Voltage L1": 150, "Grid Voltage L2": 140, "Grid Voltage L3": 120}
+    assert _grid_available_from(sag, False) is False and _grid_available_from(sag, True) is True
+    # Single-phase hybrid keeps its status register; models with neither: no trigger.
+    assert _grid_available_from({"Grid-connected Status": "Off-Grid", **v}, True) is False
+    assert _grid_available_from({"Grid Voltage L1": 0}, True) is None
+    assert _grid_available_from(cut, True, use_voltage=False) is None   # e.g. SOFAR
+
+
+def test_v5_skips_replies_to_other_clients():
+    # Issue #9 diagnostics: "V5 sequence mismatch: got 215 expected 1" — the stick
+    # hands our connection a reply meant for another client. Skip it, don't fail.
+    import struct
+    from app.lib import v5_transport as v5
+
+    def reply(seq, regs, ctrl=0x1510):
+        data = b"".join(struct.pack(">H", r) for r in regs)
+        rtu = bytes([1, 3, len(data)]) + data
+        rtu += struct.pack("<H", v5._crc16_modbus(rtu))
+        payload = bytes([0x02]) + bytes(13) + rtu
+        f = bytearray([0xA5]) + struct.pack("<H", len(payload)) + struct.pack("<H", ctrl)
+        f += struct.pack("<H", seq) + struct.pack("<I", 3106024709) + payload + bytearray(2)
+        f[-2] = v5._v5_checksum(f)
+        f[-1] = 0x15
+        return bytes(f)
+
+    class Writer:
+        def write(self, data):
+            pass
+        async def drain(self):
+            pass
+
+    async def run():
+        t = v5.V5Transport("h", 3106024709)
+        t._seq = 0                                  # next request is seq 1
+        t._reader = asyncio.StreamReader()
+        t._writer = Writer()
+        t._reader.feed_data(reply(215, [9, 9]) + reply(7, [0], ctrl=0x4710)
+                            + reply(1, [333, 336]))
+        return await t.read_holding_registers(622, 2)
+    assert asyncio.run(run()) == [333, 336]
+    # The start sequence is random, so two connections rarely share numbers.
+    assert len({v5.V5Transport("h", 1)._seq for _ in range(20)}) > 1
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for t in tests:
