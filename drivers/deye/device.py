@@ -107,6 +107,32 @@ def _to_int(val, default: int) -> int:
         return default
 
 
+# 3-phase hybrids have no usable grid status register (89 reads 0xFFFF on a
+# SUN-20K-SG01HP3), but the grid voltages drop to 0 V at the first poll after a cut
+# (issue #10). The gap between the two thresholds keeps a sagging grid from flapping.
+_GRID_PHASE_VOLTAGES = ("Grid Voltage L1", "Grid Voltage L2", "Grid Voltage L3")
+_GRID_LOST_V = 100.0      # all three phases below → lost
+_GRID_BACK_V = 180.0      # any phase above → restored
+_GRID_VOLTAGE_MODELS = frozenset({"deye_sg01hp3", "deye_sg04lp3"})  # tested on SG01HP3
+
+
+def _grid_available_from(values: dict, was_available: bool,
+                         use_voltage: bool = True) -> bool | None:
+    """Grid up (True) / down (False) from one successful poll, None when the model
+    reports neither a grid status nor three phase voltages. A failed poll never
+    gets here, so a stale or missing read can't count as a cut."""
+    status = values.get("Grid-connected Status") or values.get("Grid Connected Status")
+    if status is not None:
+        return str(status).lower() == "on-grid"
+    volts = [values.get(k) for k in _GRID_PHASE_VOLTAGES]
+    if not use_voltage or not all(isinstance(v, (int, float)) for v in volts):
+        return None
+    if all(v < _GRID_LOST_V for v in volts):
+        return False
+    if any(v > _GRID_BACK_V for v in volts):
+        return True
+    return was_available
+
 _INVERTER_PHASE_POWER = ("Inverter L1 Power", "Inverter L2 Power", "Inverter L3 Power")
 
 
@@ -1163,16 +1189,23 @@ class DeyeDevice(Device):
             await self._trigger("daily_data_updated", daily_tokens)
 
     async def _fire_grid_connection_triggers(self, values: dict) -> None:
-        """Grid lost / restored (hybrid only — needs Grid-connected Status sensor)."""
-        grid_status = values.get("Grid-connected Status") or values.get("Grid Connected Status")
-        if grid_status is None:
+        """Grid lost / restored (hybrids, inverter device only)."""
+        if self._is_battery or self._is_grid_meter:
             return
-        grid_available = str(grid_status).lower() == "on-grid"
+        grid_available = _grid_available_from(
+            values, self._grid_was_available,
+            use_voltage=self.get_setting("model") in _GRID_VOLTAGE_MODELS)
+        if grid_available is None:
+            return
+        volts = "/".join(f"{values[k]:.0f}" for k in _GRID_PHASE_VOLTAGES
+                         if isinstance(values.get(k), (int, float)))
         if not grid_available and self._grid_was_available:
             self._grid_was_available = False
+            self.log(f"grid connection lost (grid voltage {volts or '-'} V)")
             await self._trigger("grid_lost", {})
         elif grid_available and not self._grid_was_available:
             self._grid_was_available = True
+            self.log(f"grid connection restored (grid voltage {volts or '-'} V)")
             await self._trigger("grid_restored", {})
 
     async def _fire_battery_triggers(self) -> None:
