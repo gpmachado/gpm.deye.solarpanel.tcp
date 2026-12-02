@@ -136,5 +136,8 @@
   },
   "1.4.22": {
     "en": "Deye 3-phase hybrids: AC Output Power now shows the total of the three phases instead of phase L1 only. New optional sensors Inverter L1-L3 Power (signed: negative when a phase takes power in) - add them with Restore capabilities on the inverter. EV Charge Limit no longer freezes after a few failed reads: the EV registers are retried every 10 polls. EV values read as 0xFFFF on units without a Deye EV charger are no longer shown as 65535 W. Grid L1-L3 Power now have the grid power icon."
+  },
+  "1.4.23": {
+    "en": "Fewer polling gaps: replies the logger passes on from other clients (such as the Solarman cloud) are now ignored instead of failing the poll, which caused gaps of 1.5 to 4.5 minutes on some loggers. Deye 3-phase hybrids: the Grid connection lost and restored triggers now work, based on the three grid voltages (lost when all phases are below 100 V, restored when any phase is back above 180 V)."
   }
 }
