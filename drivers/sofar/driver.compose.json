@@ -189,22 +189,22 @@
       "type": "number",
       "label": {
         "en": "Notify after offline (minutes)",
-        "nl": "Melden na offline (minuten)",
-        "de": "Benachrichtigen nach offline (Minuten)",
-        "fr": "Notifier après hors ligne (minutes)",
-        "it": "Notifica dopo offline (minuti)",
+        "nl": "Melding na offline (minuten)",
+        "de": "Benachrichtigung nach Offline (Minuten)",
+        "fr": "Notification après perte de connexion (minutes)",
+        "it": "Notifica dopo disconnessione (minuti)",
         "sv": "Avisera efter offline (minuter)",
         "no": "Varsle etter frakoblet (minutter)",
         "es": "Avisar tras desconexión (minutos)",
         "da": "Giv besked efter offline (minutter)",
-        "pl": "Powiadom po offline (minuty)"
+        "pl": "Powiadomienie po utracie połączenia (minuty)"
       },
       "hint": {
         "en": "Send a timeline notification when the logger is unreachable for this many minutes. Set 0 to disable. Default: disabled.",
         "nl": "Stuur een tijdlijnmelding wanneer de logger zoveel minuten onbereikbaar is. Zet op 0 om uit te schakelen. Standaard: uit.",
         "de": "Sendet eine Zeitleisten-Benachrichtigung, wenn der Logger so viele Minuten nicht erreichbar ist. 0 zum Deaktivieren. Standard: deaktiviert.",
-        "fr": "Envoie une notification dans la chronologie quand le logger est injoignable pendant ce nombre de minutes. 0 pour désactiver. Par défaut : désactivé.",
-        "it": "Invia una notifica nella cronologia quando il logger non è raggiungibile per questi minuti. 0 per disattivare. Predefinito: disattivato.",
+        "fr": "Envoie une notification dans le journal quand le logger est injoignable pendant ce nombre de minutes. 0 pour désactiver. Par défaut : désactivé.",
+        "it": "Invia una notifica nella linea temporale quando il logger non è raggiungibile per questi minuti. 0 per disattivare. Predefinito: disattivato.",
         "sv": "Skickar en tidslinjeavisering när loggern inte går att nå under så här många minuter. 0 stänger av. Standard: av.",
         "no": "Sender et tidslinjevarsel når loggeren ikke kan nås i så mange minutter. 0 slår av. Standard: av.",
         "es": "Envía una notificación a la línea de tiempo cuando el logger no responde durante estos minutos. 0 para desactivar. Por defecto: desactivado.",
@@ -311,7 +311,7 @@
             "sv": "Endast sträng-/mikroväxelriktare. Valfri reserv när Homeys plats saknas — används för soluppgång/solnedgång så att en logger som är offline på natten inte räknas som fel. Exempel: -23.5505. Hybridväxelriktare är online dygnet runt och använder inte inställningen.",
             "no": "Kun streng-/mikrovekselrettere. Valgfri reserve når Homeys plassering mangler — brukes til soloppgang/solnedgang slik at en logger som er frakoblet om natten ikke regnes som feil. Eksempel: -23.5505. Hybridvekselrettere er tilkoblet døgnet rundt og bruker ikke innstillingen.",
             "es": "Solo inversores string/micro. Respaldo opcional si la ubicación de Homey no está disponible — sirve para el amanecer/atardecer, así el logger desconectado de noche no se trata como error. Ejemplo: -23.5505. Los inversores híbridos están en línea 24/7 y no usan este ajuste.",
-            "da": "Kun streng-/mikroinvertere. Valgfri reserve, når Homeys placering mangler — bruges til solopgang/solnedgang, så en logger, der er offline om natten, ikke regnes som fejl. Eksempel: -23.5505. Hybridinvertere er online døgnet rundt og bruger ikke indstillingen.",
+            "da": "Kun string-/mikroinvertere. Valgfri reserve, når Homeys placering mangler — bruges til solopgang/solnedgang, så en logger, der er offline om natten, ikke regnes som fejl. Eksempel: -23.5505. Hybridinvertere er online døgnet rundt og bruger ikke indstillingen.",
             "pl": "Tylko falowniki stringowe/mikro. Opcjonalna wartość zapasowa, gdy lokalizacja Homey jest niedostępna — służy do wyznaczenia wschodu/zachodu słońca, aby logger offline w nocy nie był traktowany jako błąd. Przykład: -23.5505. Falowniki hybrydowe są online całą dobę i nie używają tego ustawienia."
           },
           "min": -90,
@@ -341,7 +341,7 @@
             "sv": "Endast sträng-/mikroväxelriktare. Exempel: -46.6333",
             "no": "Kun streng-/mikrovekselrettere. Eksempel: -46.6333",
             "es": "Solo inversores string/micro. Ejemplo: -46.6333",
-            "da": "Kun streng-/mikroinvertere. Eksempel: -46.6333",
+            "da": "Kun string-/mikroinvertere. Eksempel: -46.6333",
             "pl": "Tylko falowniki stringowe/mikro. Przykład: -46.6333"
           },
           "min": -180,
@@ -352,14 +352,14 @@
           "type": "checkbox",
           "label": {
             "en": "Show PV string voltage/current detail",
-            "nl": "PV-string spanning/stroom tonen",
-            "de": "PV-String Spannung/Strom anzeigen",
+            "nl": "PV-string: spanning/stroom tonen",
+            "de": "PV-String: Spannung/Strom anzeigen",
             "fr": "Afficher tension/courant des strings PV",
             "it": "Mostra tensione/corrente delle stringhe PV",
             "sv": "Visa spänning/ström per PV-sträng",
             "no": "Vis spenning/strøm per PV-streng",
-            "es": "Mostrar tensión/corriente de los strings FV",
-            "da": "Vis spænding/strøm pr. PV-streng",
+            "es": "Mostrar tensión/corriente de los strings",
+            "da": "Vis spænding/strøm pr. PV-string",
             "pl": "Pokaż napięcie/prąd stringów PV"
           },
           "hint": {
@@ -371,7 +371,7 @@
             "sv": "Avmarkera för att ta bort rutorna Spänning/Ström per sträng — PV{n} Power visar redan vad varje sträng producerar. Endast växelriktarenheten; gäller direkt, ingen ny parkoppling behövs.",
             "no": "Fjern haken for å fjerne flisene Spenning/Strøm per streng — PV{n} Power viser allerede hva hver streng produserer. Kun vekselretterenheten; virker straks, ingen ny paring nødvendig.",
             "es": "Desmarca para quitar los recuadros de Tensión/Corriente de cada string — PV{n} Power ya muestra lo que produce cada string. Solo dispositivo inversor; efecto inmediato, sin volver a emparejar.",
-            "da": "Fjern fluebenet for at fjerne felterne Spænding/Strøm pr. streng — PV{n} Power viser allerede, hvad hver streng producerer. Kun inverterenheden; virker straks, ingen ny parring nødvendig.",
+            "da": "Fjern fluebenet for at fjerne felterne Spænding/Strøm pr. string — PV{n} Power viser allerede, hvad hver string producerer. Kun inverterenheden; virker straks, ingen ny parring nødvendig.",
             "pl": "Odznacz, aby usunąć kafelki Napięcie/Prąd dla każdego stringu — PV{n} Power już pokazuje, ile produkuje każdy string. Tylko urządzenie falownika; działa od razu, bez ponownego parowania."
           },
           "value": true
@@ -381,8 +381,8 @@
           "type": "checkbox",
           "label": {
             "en": "Show AC connection voltage/current detail (L1)",
-            "nl": "AC-aansluiting spanning/stroom tonen (L1)",
-            "de": "AC-Anschluss Spannung/Strom anzeigen (L1)",
+            "nl": "AC-aansluiting: spanning/stroom tonen (L1)",
+            "de": "AC-Anschluss: Spannung/Strom anzeigen (L1)",
             "fr": "Afficher tension/courant du raccordement AC (L1)",
             "it": "Mostra tensione/corrente del collegamento AC (L1)",
             "sv": "Visa spänning/ström för AC-anslutningen (L1)",
@@ -439,24 +439,24 @@
           "type": "checkbox",
           "label": {
             "en": "Debug logging (for diagnostic reports)",
-            "nl": "Debuglogging (voor diagnoserapporten)",
+            "nl": "Debuglogging (voor diagnostische rapporten)",
             "de": "Debug-Protokoll (für Diagnoseberichte)",
             "fr": "Journal de débogage (pour rapports de diagnostic)",
-            "it": "Log di debug (per report diagnostici)",
+            "it": "Log di debug (per rapporti diagnostici)",
             "sv": "Felsökningslogg (för diagnostikrapporter)",
-            "no": "Feilsøkingslogg (for diagnoserapporter)",
+            "no": "Feilsøkingslogg (for diagnostikkrapporter)",
             "es": "Registro de depuración (para informes de diagnóstico)",
             "da": "Fejlfindingslog (til diagnoserapporter)",
-            "pl": "Logowanie debugowania (do raportów diagnostycznych)"
+            "pl": "Logowanie debug (do raportów diagnostycznych)"
           },
           "hint": {
             "en": "Only when asked for a diagnostic report. Logs every poll and each request to this device's logger. Turn it on, wait for the problem to happen, then send a diagnostic report (Homey app → Apps → this app → Send diagnostic report). Switches itself off after 60 minutes.",
-            "nl": "Alleen als om een diagnoserapport wordt gevraagd. Logt elke uitlezing en elk verzoek aan de logger van dit apparaat. Zet het aan, wacht tot het probleem optreedt en stuur dan een diagnoserapport (Homey-app → Apps → deze app → Diagnoserapport sturen). Schakelt zichzelf na 60 minuten uit.",
+            "nl": "Alleen als om een diagnostisch rapport wordt gevraagd. Logt elke uitlezing en elk verzoek aan de logger van dit apparaat. Zet het aan, wacht tot het probleem optreedt en stuur dan een diagnostisch rapport (Homey-app → Apps → deze app → Diagnostisch rapport sturen). Schakelt zichzelf na 60 minuten uit.",
             "de": "Nur wenn ein Diagnosebericht angefordert wird. Protokolliert jede Abfrage und jede Anfrage an den Logger dieses Geräts. Einschalten, warten bis das Problem auftritt, dann einen Diagnosebericht senden (Homey-App → Apps → diese App → Diagnosebericht senden). Schaltet sich nach 60 Minuten selbst aus.",
             "fr": "Uniquement si un rapport de diagnostic est demandé. Journalise chaque lecture et chaque requête vers le logger de cet appareil. Activez-le, attendez que le problème survienne, puis envoyez un rapport de diagnostic (app Homey → Apps → cette app → Envoyer un rapport de diagnostic). Se désactive seul après 60 minutes.",
-            "it": "Solo quando viene richiesto un report diagnostico. Registra ogni lettura e ogni richiesta al logger di questo dispositivo. Attivalo, aspetta che si verifichi il problema, poi invia un report diagnostico (app Homey → App → questa app → Invia report diagnostico). Si disattiva da solo dopo 60 minuti.",
+            "it": "Solo quando viene richiesto un rapporto diagnostico. Registra ogni lettura e ogni richiesta al logger di questo dispositivo. Attivalo, aspetta che si verifichi il problema, poi invia un rapporto diagnostico (app Homey → App → questa app → Invia rapporto diagnostico). Si disattiva da solo dopo 60 minuti.",
             "sv": "Bara när en diagnostikrapport efterfrågas. Loggar varje avläsning och varje förfrågan till enhetens logger. Slå på, vänta tills problemet uppstår och skicka sedan en diagnostikrapport (Homey-appen → Appar → den här appen → Skicka diagnostikrapport). Stängs av automatiskt efter 60 minuter.",
-            "no": "Bare når det bes om en diagnoserapport. Logger hver avlesning og hver forespørsel til enhetens logger. Slå på, vent til problemet oppstår, og send så en diagnoserapport (Homey-appen → Apper → denne appen → Send diagnoserapport). Slår seg av selv etter 60 minutter.",
+            "no": "Bare når det bes om en diagnostikkrapport. Logger hver avlesning og hver forespørsel til enhetens logger. Slå på, vent til problemet oppstår, og send så en diagnostikkrapport (Homey-appen → Apper → denne appen → Send diagnostikkrapport). Slår seg av selv etter 60 minutter.",
             "es": "Solo cuando se pida un informe de diagnóstico. Registra cada lectura y cada petición al logger de este dispositivo. Actívalo, espera a que ocurra el problema y envía un informe de diagnóstico (app Homey → Apps → esta app → Enviar informe de diagnóstico). Se desactiva solo tras 60 minutos.",
             "da": "Kun når der bedes om en diagnoserapport. Logger hver aflæsning og hver forespørgsel til enhedens logger. Slå til, vent til problemet opstår, og send så en diagnoserapport (Homey-appen → Apps → denne app → Send diagnoserapport). Slår sig selv fra efter 60 minutter.",
             "pl": "Tylko gdy poproszono o raport diagnostyczny. Zapisuje każdy odczyt i każde zapytanie do loggera tego urządzenia. Włącz, poczekaj na wystąpienie problemu, a potem wyślij raport diagnostyczny (aplikacja Homey → Aplikacje → ta aplikacja → Wyślij raport diagnostyczny). Wyłącza się samo po 60 minutach."
