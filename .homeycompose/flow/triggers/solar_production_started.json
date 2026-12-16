@@ -13,7 +13,16 @@
     "pl": "Produkcja solarna rozpoczęta"
   },
   "hint": {
-    "en": "Triggered when the inverter starts producing power (e.g. at sunrise)."
+    "en": "Triggered when the inverter starts producing power (e.g. at sunrise).",
+    "nl": "Wordt geactiveerd wanneer de omvormer stroom begint te produceren (bijv. bij zonsopgang).",
+    "de": "Wird ausgelöst, wenn der Wechselrichter zu produzieren beginnt (z. B. bei Sonnenaufgang).",
+    "fr": "Déclenché quand l'onduleur commence à produire (par ex. au lever du soleil).",
+    "it": "Attivato quando l'inverter inizia a produrre (ad es. all'alba).",
+    "sv": "Utlöses när växelriktaren börjar producera (t.ex. vid soluppgång).",
+    "no": "Utløses når vekselretteren begynner å produsere (f.eks. ved soloppgang).",
+    "es": "Se activa cuando el inversor empieza a producir (p. ej. al amanecer).",
+    "da": "Udløses, når inverteren begynder at producere (f.eks. ved solopgang).",
+    "pl": "Uruchamiany, gdy falownik zaczyna produkować energię (np. o wschodzie słońca)."
   },
   "args": [
     {
@@ -26,7 +35,18 @@
     {
       "name": "power",
       "type": "number",
-      "title": { "en": "Power (W)" }
+      "title": {
+        "en": "Power (W)",
+        "nl": "Vermogen (W)",
+        "de": "Leistung (W)",
+        "fr": "Puissance (W)",
+        "it": "Potenza (W)",
+        "sv": "Effekt (W)",
+        "no": "Effekt (W)",
+        "es": "Potencia (W)",
+        "da": "Effekt (W)",
+        "pl": "Moc (W)"
+      }
     }
   ]
 }

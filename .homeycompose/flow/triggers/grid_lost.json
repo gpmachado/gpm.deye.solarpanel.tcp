@@ -13,7 +13,16 @@
     "pl": "Utrata połączenia z siecią"
   },
   "hint": {
-    "en": "Triggered when the inverter reports a grid outage (hybrid models only)."
+    "en": "Triggered when the inverter reports a grid outage (hybrid models only).",
+    "nl": "Wordt geactiveerd wanneer de omvormer een netuitval meldt (alleen hybride modellen).",
+    "de": "Wird ausgelöst, wenn der Wechselrichter einen Netzausfall meldet (nur Hybridmodelle).",
+    "fr": "Déclenché quand l'onduleur signale une coupure réseau (modèles hybrides uniquement).",
+    "it": "Attivato quando l'inverter segnala un'interruzione di rete (solo modelli ibridi).",
+    "sv": "Utlöses när växelriktaren rapporterar ett strömavbrott (endast hybridmodeller).",
+    "no": "Utløses når vekselretteren melder strømbrudd (kun hybridmodeller).",
+    "es": "Se activa cuando el inversor informa de un corte de red (solo modelos híbridos).",
+    "da": "Udløses, når inverteren melder strømsvigt (kun hybridmodeller).",
+    "pl": "Uruchamiany, gdy falownik zgłasza zanik sieci (tylko modele hybrydowe)."
   },
   "args": [
     {

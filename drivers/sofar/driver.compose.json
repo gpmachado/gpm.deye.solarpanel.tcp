@@ -42,12 +42,16 @@
       }
     }
   },
-  "platforms": ["local"],
-  "connectivity": ["lan"],
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
   "mainCapability": "measure_power",
   "images": {
-    "small":  "{{driverAssetsPath}}/images/small.png",
-    "large":  "{{driverAssetsPath}}/images/large.png",
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png",
     "xlarge": "{{driverAssetsPath}}/images/xlarge.png"
   },
   "settings": [
@@ -78,7 +82,9 @@
         "da": "Lokal IP på Solarman-loggeren (f.eks. 192.168.1.100)",
         "pl": "Lokalny IP loggera Solarman (np. 192.168.1.100)"
       },
-      "placeholder": { "en": "192.168.1.100" },
+      "placeholder": {
+        "en": "192.168.1.100"
+      },
       "value": ""
     },
     {
@@ -181,9 +187,33 @@
     {
       "id": "offlineNotifyMinutes",
       "type": "number",
-      "label": { "en": "Notify after offline (minutes)" },
-      "hint": { "en": "Send a timeline notification when the logger is unreachable for this many minutes. Set 0 to disable. Default: disabled." },
-      "value": 0, "min": 0, "max": 120
+      "label": {
+        "en": "Notify after offline (minutes)",
+        "nl": "Melden na offline (minuten)",
+        "de": "Benachrichtigen nach offline (Minuten)",
+        "fr": "Notifier après hors ligne (minutes)",
+        "it": "Notifica dopo offline (minuti)",
+        "sv": "Avisera efter offline (minuter)",
+        "no": "Varsle etter frakoblet (minutter)",
+        "es": "Avisar tras desconexión (minutos)",
+        "da": "Giv besked efter offline (minutter)",
+        "pl": "Powiadom po offline (minuty)"
+      },
+      "hint": {
+        "en": "Send a timeline notification when the logger is unreachable for this many minutes. Set 0 to disable. Default: disabled.",
+        "nl": "Stuur een tijdlijnmelding wanneer de logger zoveel minuten onbereikbaar is. Zet op 0 om uit te schakelen. Standaard: uit.",
+        "de": "Sendet eine Zeitleisten-Benachrichtigung, wenn der Logger so viele Minuten nicht erreichbar ist. 0 zum Deaktivieren. Standard: deaktiviert.",
+        "fr": "Envoie une notification dans la chronologie quand le logger est injoignable pendant ce nombre de minutes. 0 pour désactiver. Par défaut : désactivé.",
+        "it": "Invia una notifica nella cronologia quando il logger non è raggiungibile per questi minuti. 0 per disattivare. Predefinito: disattivato.",
+        "sv": "Skickar en tidslinjeavisering när loggern inte går att nå under så här många minuter. 0 stänger av. Standard: av.",
+        "no": "Sender et tidslinjevarsel når loggeren ikke kan nås i så mange minutter. 0 slår av. Standard: av.",
+        "es": "Envía una notificación a la línea de tiempo cuando el logger no responde durante estos minutos. 0 para desactivar. Por defecto: desactivado.",
+        "da": "Sender en tidslinjenotifikation, når loggeren ikke kan nås i så mange minutter. 0 slår fra. Standard: fra.",
+        "pl": "Wysyła powiadomienie na osi czasu, gdy logger jest nieosiągalny przez tyle minut. 0 wyłącza. Domyślnie: wyłączone."
+      },
+      "value": 0,
+      "min": 0,
+      "max": 120
     },
     {
       "type": "group",
@@ -215,7 +245,9 @@
             "da": "TCP-port",
             "pl": "Port TCP"
           },
-          "value": 8899, "min": 1, "max": 65535
+          "value": 8899,
+          "min": 1,
+          "max": 65535
         },
         {
           "id": "slaveId",
@@ -232,7 +264,9 @@
             "da": "Modbus slave-ID",
             "pl": "ID urządzenia Modbus"
           },
-          "value": 1, "min": 1, "max": 247
+          "value": 1,
+          "min": 1,
+          "max": 247
         },
         {
           "id": "pollingInterval",
@@ -249,50 +283,184 @@
             "da": "Pollinginterval (sekunder)",
             "pl": "Interwał odpytywania (sekundy)"
           },
-          "value": 60, "min": 35, "max": 3600
+          "value": 60,
+          "min": 35,
+          "max": 3600
         },
         {
           "id": "solar_latitude",
           "type": "number",
-          "label": { "en": "Solar latitude" },
-          "hint": { "en": "String/micro inverters only. Optional fallback when Homey location is unavailable — used to determine sunrise/sunset so the logger going offline at night is not treated as an error. Example: -23.5505. Hybrid inverters stay online 24/7 and do not use this setting." },
+          "label": {
+            "en": "Solar latitude",
+            "nl": "Breedtegraad (zon)",
+            "de": "Breitengrad (Sonne)",
+            "fr": "Latitude (soleil)",
+            "it": "Latitudine (sole)",
+            "sv": "Latitud (sol)",
+            "no": "Breddegrad (sol)",
+            "es": "Latitud (sol)",
+            "da": "Breddegrad (sol)",
+            "pl": "Szerokość geogr. (słońce)"
+          },
+          "hint": {
+            "en": "String/micro inverters only. Optional fallback when Homey location is unavailable — used to determine sunrise/sunset so the logger going offline at night is not treated as an error. Example: -23.5505. Hybrid inverters stay online 24/7 and do not use this setting.",
+            "nl": "Alleen string-/micro-omvormers. Optionele terugval als de Homey-locatie niet beschikbaar is — gebruikt voor zonsopgang/-ondergang, zodat een logger die 's nachts offline gaat niet als fout telt. Voorbeeld: -23.5505. Hybride omvormers zijn 24/7 online en gebruiken deze instelling niet.",
+            "de": "Nur String-/Mikro-Wechselrichter. Optionaler Ersatz, wenn der Homey-Standort fehlt — dient für Sonnenauf-/-untergang, damit ein nachts offline gehender Logger nicht als Fehler gilt. Beispiel: -23.5505. Hybrid-Wechselrichter sind rund um die Uhr online und nutzen diese Einstellung nicht.",
+            "fr": "Onduleurs string/micro uniquement. Valeur de secours facultative si la position du Homey est indisponible — sert au lever/coucher du soleil pour que le logger hors ligne la nuit ne soit pas traité comme une erreur. Exemple : -23.5505. Les onduleurs hybrides restent en ligne 24h/24 et n'utilisent pas ce réglage.",
+            "it": "Solo inverter string/micro. Valore di riserva facoltativo se la posizione di Homey non è disponibile — serve per alba/tramonto, così il logger offline di notte non è considerato un errore. Esempio: -23.5505. Gli inverter ibridi restano online 24/7 e non usano questa impostazione.",
+            "sv": "Endast sträng-/mikroväxelriktare. Valfri reserv när Homeys plats saknas — används för soluppgång/solnedgång så att en logger som är offline på natten inte räknas som fel. Exempel: -23.5505. Hybridväxelriktare är online dygnet runt och använder inte inställningen.",
+            "no": "Kun streng-/mikrovekselrettere. Valgfri reserve når Homeys plassering mangler — brukes til soloppgang/solnedgang slik at en logger som er frakoblet om natten ikke regnes som feil. Eksempel: -23.5505. Hybridvekselrettere er tilkoblet døgnet rundt og bruker ikke innstillingen.",
+            "es": "Solo inversores string/micro. Respaldo opcional si la ubicación de Homey no está disponible — sirve para el amanecer/atardecer, así el logger desconectado de noche no se trata como error. Ejemplo: -23.5505. Los inversores híbridos están en línea 24/7 y no usan este ajuste.",
+            "da": "Kun streng-/mikroinvertere. Valgfri reserve, når Homeys placering mangler — bruges til solopgang/solnedgang, så en logger, der er offline om natten, ikke regnes som fejl. Eksempel: -23.5505. Hybridinvertere er online døgnet rundt og bruger ikke indstillingen.",
+            "pl": "Tylko falowniki stringowe/mikro. Opcjonalna wartość zapasowa, gdy lokalizacja Homey jest niedostępna — służy do wyznaczenia wschodu/zachodu słońca, aby logger offline w nocy nie był traktowany jako błąd. Przykład: -23.5505. Falowniki hybrydowe są online całą dobę i nie używają tego ustawienia."
+          },
           "min": -90,
           "max": 90
         },
         {
           "id": "solar_longitude",
           "type": "number",
-          "label": { "en": "Solar longitude" },
-          "hint": { "en": "String/micro inverters only. Example: -46.6333" },
+          "label": {
+            "en": "Solar longitude",
+            "nl": "Lengtegraad (zon)",
+            "de": "Längengrad (Sonne)",
+            "fr": "Longitude (soleil)",
+            "it": "Longitudine (sole)",
+            "sv": "Longitud (sol)",
+            "no": "Lengdegrad (sol)",
+            "es": "Longitud (sol)",
+            "da": "Længdegrad (sol)",
+            "pl": "Długość geogr. (słońce)"
+          },
+          "hint": {
+            "en": "String/micro inverters only. Example: -46.6333",
+            "nl": "Alleen string-/micro-omvormers. Voorbeeld: -46.6333",
+            "de": "Nur String-/Mikro-Wechselrichter. Beispiel: -46.6333",
+            "fr": "Onduleurs string/micro uniquement. Exemple : -46.6333",
+            "it": "Solo inverter string/micro. Esempio: -46.6333",
+            "sv": "Endast sträng-/mikroväxelriktare. Exempel: -46.6333",
+            "no": "Kun streng-/mikrovekselrettere. Eksempel: -46.6333",
+            "es": "Solo inversores string/micro. Ejemplo: -46.6333",
+            "da": "Kun streng-/mikroinvertere. Eksempel: -46.6333",
+            "pl": "Tylko falowniki stringowe/mikro. Przykład: -46.6333"
+          },
           "min": -180,
           "max": 180
         },
         {
           "id": "showPvDetail",
           "type": "checkbox",
-          "label": { "en": "Show PV string voltage/current detail" },
-          "hint": { "en": "Uncheck to remove the per-string Voltage/Current tiles — PV{n} Power already shows what each string produces. Inverter device only; takes effect immediately, no re-pairing needed." },
+          "label": {
+            "en": "Show PV string voltage/current detail",
+            "nl": "PV-string spanning/stroom tonen",
+            "de": "PV-String Spannung/Strom anzeigen",
+            "fr": "Afficher tension/courant des strings PV",
+            "it": "Mostra tensione/corrente delle stringhe PV",
+            "sv": "Visa spänning/ström per PV-sträng",
+            "no": "Vis spenning/strøm per PV-streng",
+            "es": "Mostrar tensión/corriente de los strings FV",
+            "da": "Vis spænding/strøm pr. PV-streng",
+            "pl": "Pokaż napięcie/prąd stringów PV"
+          },
+          "hint": {
+            "en": "Uncheck to remove the per-string Voltage/Current tiles — PV{n} Power already shows what each string produces. Inverter device only; takes effect immediately, no re-pairing needed.",
+            "nl": "Uitvinken verwijdert de tegels Spanning/Stroom per string — PV{n} Power toont al wat elke string produceert. Alleen omvormer-apparaat; werkt direct, opnieuw koppelen is niet nodig.",
+            "de": "Abwählen entfernt die Spannungs-/Strom-Kacheln je String — PV{n} Power zeigt bereits, was jeder String erzeugt. Nur Wechselrichter-Gerät; wirkt sofort, kein erneutes Koppeln nötig.",
+            "fr": "Décocher retire les tuiles Tension/Courant de chaque string — PV{n} Power montre déjà ce que produit chaque string. Appareil onduleur uniquement ; effet immédiat, sans réappairage.",
+            "it": "Deseleziona per rimuovere i riquadri Tensione/Corrente di ogni stringa — PV{n} Power mostra già cosa produce ogni stringa. Solo dispositivo inverter; effetto immediato, nessun nuovo abbinamento.",
+            "sv": "Avmarkera för att ta bort rutorna Spänning/Ström per sträng — PV{n} Power visar redan vad varje sträng producerar. Endast växelriktarenheten; gäller direkt, ingen ny parkoppling behövs.",
+            "no": "Fjern haken for å fjerne flisene Spenning/Strøm per streng — PV{n} Power viser allerede hva hver streng produserer. Kun vekselretterenheten; virker straks, ingen ny paring nødvendig.",
+            "es": "Desmarca para quitar los recuadros de Tensión/Corriente de cada string — PV{n} Power ya muestra lo que produce cada string. Solo dispositivo inversor; efecto inmediato, sin volver a emparejar.",
+            "da": "Fjern fluebenet for at fjerne felterne Spænding/Strøm pr. streng — PV{n} Power viser allerede, hvad hver streng producerer. Kun inverterenheden; virker straks, ingen ny parring nødvendig.",
+            "pl": "Odznacz, aby usunąć kafelki Napięcie/Prąd dla każdego stringu — PV{n} Power już pokazuje, ile produkuje każdy string. Tylko urządzenie falownika; działa od razu, bez ponownego parowania."
+          },
           "value": true
         },
         {
           "id": "showAcDetail",
           "type": "checkbox",
-          "label": { "en": "Show AC connection voltage/current detail (L1)" },
-          "hint": { "en": "Uncheck to remove the inverter's AC/grid connection point Voltage/Current tiles — AC Output Power already shows what matters day to day. Inverter device only; takes effect immediately, no re-pairing needed." },
+          "label": {
+            "en": "Show AC connection voltage/current detail (L1)",
+            "nl": "AC-aansluiting spanning/stroom tonen (L1)",
+            "de": "AC-Anschluss Spannung/Strom anzeigen (L1)",
+            "fr": "Afficher tension/courant du raccordement AC (L1)",
+            "it": "Mostra tensione/corrente del collegamento AC (L1)",
+            "sv": "Visa spänning/ström för AC-anslutningen (L1)",
+            "no": "Vis spenning/strøm for AC-tilkoblingen (L1)",
+            "es": "Mostrar tensión/corriente de la conexión AC (L1)",
+            "da": "Vis spænding/strøm for AC-tilslutningen (L1)",
+            "pl": "Pokaż napięcie/prąd przyłącza AC (L1)"
+          },
+          "hint": {
+            "en": "Uncheck to remove the inverter's AC/grid connection point Voltage/Current tiles — AC Output Power already shows what matters day to day. Inverter device only; takes effect immediately, no re-pairing needed.",
+            "nl": "Uitvinken verwijdert de tegels Spanning/Stroom van het AC-/netaansluitpunt van de omvormer — AC Output Power toont al wat dagelijks telt. Alleen omvormer-apparaat; werkt direct, opnieuw koppelen is niet nodig.",
+            "de": "Abwählen entfernt die Spannungs-/Strom-Kacheln des AC-/Netzanschlusspunkts des Wechselrichters — AC Output Power zeigt bereits, was im Alltag zählt. Nur Wechselrichter-Gerät; wirkt sofort, kein erneutes Koppeln nötig.",
+            "fr": "Décocher retire les tuiles Tension/Courant du point de raccordement AC/réseau de l'onduleur — AC Output Power montre déjà l'essentiel au quotidien. Appareil onduleur uniquement ; effet immédiat, sans réappairage.",
+            "it": "Deseleziona per rimuovere i riquadri Tensione/Corrente del punto di collegamento AC/rete dell'inverter — AC Output Power mostra già ciò che conta ogni giorno. Solo dispositivo inverter; effetto immediato, nessun nuovo abbinamento.",
+            "sv": "Avmarkera för att ta bort rutorna Spänning/Ström för växelriktarens AC-/nätanslutning — AC Output Power visar redan det som spelar roll i vardagen. Endast växelriktarenheten; gäller direkt, ingen ny parkoppling behövs.",
+            "no": "Fjern haken for å fjerne flisene Spenning/Strøm for vekselretterens AC-/nettilkobling — AC Output Power viser allerede det som betyr noe i hverdagen. Kun vekselretterenheten; virker straks, ingen ny paring nødvendig.",
+            "es": "Desmarca para quitar los recuadros de Tensión/Corriente del punto de conexión AC/red del inversor — AC Output Power ya muestra lo importante del día a día. Solo dispositivo inversor; efecto inmediato, sin volver a emparejar.",
+            "da": "Fjern fluebenet for at fjerne felterne Spænding/Strøm for inverterens AC-/nettilslutning — AC Output Power viser allerede det, der betyder noget i hverdagen. Kun inverterenheden; virker straks, ingen ny parring nødvendig.",
+            "pl": "Odznacz, aby usunąć kafelki Napięcie/Prąd punktu przyłączenia AC/sieci falownika — AC Output Power już pokazuje to, co ważne na co dzień. Tylko urządzenie falownika; działa od razu, bez ponownego parowania."
+          },
           "value": true
         },
         {
           "id": "showBatterySigned",
           "type": "checkbox",
-          "label": { "en": "Show signed battery power (legacy)" },
-          "hint": { "en": "Battery device only. Shows the old signed \"Battery Power (+ discharging)\" value (+ = discharging, − = charging). Charge Power and Discharge Power replace it and are never negative. Keep it checked if your Flows use the old value — unchecking removes it and breaks those Flows. Takes effect immediately, no re-pairing needed." },
+          "label": {
+            "en": "Show signed battery power (legacy)",
+            "nl": "Accuvermogen met teken tonen (oud)",
+            "de": "Vorzeichenbehaftete Batterieleistung anzeigen (alt)",
+            "fr": "Afficher la puissance batterie signée (ancienne)",
+            "it": "Mostra potenza batteria con segno (vecchia)",
+            "sv": "Visa batterieffekt med tecken (gammal)",
+            "no": "Vis batterieffekt med fortegn (gammel)",
+            "es": "Mostrar potencia de batería con signo (antigua)",
+            "da": "Vis batterieffekt med fortegn (gammel)",
+            "pl": "Pokaż moc baterii ze znakiem (stara)"
+          },
+          "hint": {
+            "en": "Battery device only. Shows the old signed \"Battery Power (+ discharging)\" value (+ = discharging, − = charging). Charge Power and Discharge Power replace it and are never negative. Keep it checked if your Flows use the old value — unchecking removes it and breaks those Flows. Takes effect immediately, no re-pairing needed.",
+            "nl": "Alleen accu-apparaat. Toont de oude waarde Battery Power (+ discharging) met teken (+ = ontladen, − = laden). Charge Power en Discharge Power vervangen deze en zijn nooit negatief. Laat aangevinkt als je Flows de oude waarde gebruiken — uitvinken verwijdert die en breekt die Flows. Werkt direct, opnieuw koppelen is niet nodig.",
+            "de": "Nur Batterie-Gerät. Zeigt den alten vorzeichenbehafteten Wert Battery Power (+ discharging) (+ = Entladen, − = Laden). Charge Power und Discharge Power ersetzen ihn und sind nie negativ. Aktiviert lassen, wenn Flows den alten Wert nutzen — Abwählen entfernt ihn und diese Flows funktionieren nicht mehr. Wirkt sofort, kein erneutes Koppeln nötig.",
+            "fr": "Appareil batterie uniquement. Affiche l'ancienne valeur signée Battery Power (+ discharging) (+ = décharge, − = charge). Charge Power et Discharge Power la remplacent et ne sont jamais négatives. Laissez coché si vos Flows utilisent l'ancienne valeur — décocher la supprime et casse ces Flows. Effet immédiat, sans réappairage.",
+            "it": "Solo dispositivo batteria. Mostra il vecchio valore con segno Battery Power (+ discharging) (+ = scarica, − = carica). Charge Power e Discharge Power lo sostituiscono e non sono mai negativi. Lascialo selezionato se i tuoi Flow usano il vecchio valore — deselezionarlo lo rimuove e quei Flow smettono di funzionare. Effetto immediato, nessun nuovo abbinamento.",
+            "sv": "Endast batterienheten. Visar det gamla värdet Battery Power (+ discharging) med tecken (+ = urladdning, − = laddning). Charge Power och Discharge Power ersätter det och är aldrig negativa. Låt den vara markerad om dina Flows använder det gamla värdet — avmarkering tar bort det och de Flows slutar fungera. Gäller direkt, ingen ny parkoppling behövs.",
+            "no": "Kun batterienheten. Viser den gamle verdien Battery Power (+ discharging) med fortegn (+ = utlading, − = lading). Charge Power og Discharge Power erstatter den og er aldri negative. La den være avhuket hvis Flows bruker den gamle verdien — fjerner du haken, forsvinner den og de Flows slutter å virke. Virker straks, ingen ny paring nødvendig.",
+            "es": "Solo dispositivo batería. Muestra el antiguo valor con signo Battery Power (+ discharging) (+ = descarga, − = carga). Charge Power y Discharge Power lo sustituyen y nunca son negativos. Déjalo marcado si tus Flows usan el valor antiguo — desmarcarlo lo elimina y esos Flows dejan de funcionar. Efecto inmediato, sin volver a emparejar.",
+            "da": "Kun batterienheden. Viser den gamle værdi Battery Power (+ discharging) med fortegn (+ = afladning, − = opladning). Charge Power og Discharge Power erstatter den og er aldrig negative. Lad den være markeret, hvis dine Flows bruger den gamle værdi — fjernes fluebenet, forsvinder den, og de Flows holder op med at virke. Virker straks, ingen ny parring nødvendig.",
+            "pl": "Tylko urządzenie baterii. Pokazuje starą wartość ze znakiem Battery Power (+ discharging) (+ = rozładowywanie, − = ładowanie). Zastępują ją Charge Power i Discharge Power, które nigdy nie są ujemne. Zostaw zaznaczone, jeśli Twoje Flow używają starej wartości — odznaczenie ją usuwa i te Flow przestaną działać. Działa od razu, bez ponownego parowania."
+          },
           "value": true
         },
         {
           "id": "debugLog",
           "type": "checkbox",
-          "label": { "en": "Debug logging (for diagnostic reports)" },
-          "hint": { "en": "Only when asked for a diagnostic report. Logs every poll and each request to this device's logger. Turn it on, wait for the problem to happen, then send a diagnostic report (Homey app → Apps → this app → Send diagnostic report). Switches itself off after 60 minutes." },
+          "label": {
+            "en": "Debug logging (for diagnostic reports)",
+            "nl": "Debuglogging (voor diagnoserapporten)",
+            "de": "Debug-Protokoll (für Diagnoseberichte)",
+            "fr": "Journal de débogage (pour rapports de diagnostic)",
+            "it": "Log di debug (per report diagnostici)",
+            "sv": "Felsökningslogg (för diagnostikrapporter)",
+            "no": "Feilsøkingslogg (for diagnoserapporter)",
+            "es": "Registro de depuración (para informes de diagnóstico)",
+            "da": "Fejlfindingslog (til diagnoserapporter)",
+            "pl": "Logowanie debugowania (do raportów diagnostycznych)"
+          },
+          "hint": {
+            "en": "Only when asked for a diagnostic report. Logs every poll and each request to this device's logger. Turn it on, wait for the problem to happen, then send a diagnostic report (Homey app → Apps → this app → Send diagnostic report). Switches itself off after 60 minutes.",
+            "nl": "Alleen als om een diagnoserapport wordt gevraagd. Logt elke uitlezing en elk verzoek aan de logger van dit apparaat. Zet het aan, wacht tot het probleem optreedt en stuur dan een diagnoserapport (Homey-app → Apps → deze app → Diagnoserapport sturen). Schakelt zichzelf na 60 minuten uit.",
+            "de": "Nur wenn ein Diagnosebericht angefordert wird. Protokolliert jede Abfrage und jede Anfrage an den Logger dieses Geräts. Einschalten, warten bis das Problem auftritt, dann einen Diagnosebericht senden (Homey-App → Apps → diese App → Diagnosebericht senden). Schaltet sich nach 60 Minuten selbst aus.",
+            "fr": "Uniquement si un rapport de diagnostic est demandé. Journalise chaque lecture et chaque requête vers le logger de cet appareil. Activez-le, attendez que le problème survienne, puis envoyez un rapport de diagnostic (app Homey → Apps → cette app → Envoyer un rapport de diagnostic). Se désactive seul après 60 minutes.",
+            "it": "Solo quando viene richiesto un report diagnostico. Registra ogni lettura e ogni richiesta al logger di questo dispositivo. Attivalo, aspetta che si verifichi il problema, poi invia un report diagnostico (app Homey → App → questa app → Invia report diagnostico). Si disattiva da solo dopo 60 minuti.",
+            "sv": "Bara när en diagnostikrapport efterfrågas. Loggar varje avläsning och varje förfrågan till enhetens logger. Slå på, vänta tills problemet uppstår och skicka sedan en diagnostikrapport (Homey-appen → Appar → den här appen → Skicka diagnostikrapport). Stängs av automatiskt efter 60 minuter.",
+            "no": "Bare når det bes om en diagnoserapport. Logger hver avlesning og hver forespørsel til enhetens logger. Slå på, vent til problemet oppstår, og send så en diagnoserapport (Homey-appen → Apper → denne appen → Send diagnoserapport). Slår seg av selv etter 60 minutter.",
+            "es": "Solo cuando se pida un informe de diagnóstico. Registra cada lectura y cada petición al logger de este dispositivo. Actívalo, espera a que ocurra el problema y envía un informe de diagnóstico (app Homey → Apps → esta app → Enviar informe de diagnóstico). Se desactiva solo tras 60 minutos.",
+            "da": "Kun når der bedes om en diagnoserapport. Logger hver aflæsning og hver forespørgsel til enhedens logger. Slå til, vent til problemet opstår, og send så en diagnoserapport (Homey-appen → Apps → denne app → Send diagnoserapport). Slår sig selv fra efter 60 minutter.",
+            "pl": "Tylko gdy poproszono o raport diagnostyczny. Zapisuje każdy odczyt i każde zapytanie do loggera tego urządzenia. Włącz, poczekaj na wystąpienie problemu, a potem wyślij raport diagnostyczny (aplikacja Homey → Aplikacje → ta aplikacja → Wyślij raport diagnostyczny). Wyłącza się samo po 60 minutach."
+          },
           "value": false
         }
       ]
@@ -301,12 +469,16 @@
   "pair": [
     {
       "id": "login",
-      "navigation": { "next": "list_devices" }
+      "navigation": {
+        "next": "list_devices"
+      }
     },
     {
       "id": "list_devices",
       "template": "list_devices",
-      "navigation": { "next": "add_devices" }
+      "navigation": {
+        "next": "add_devices"
+      }
     },
     {
       "id": "add_devices",
@@ -314,6 +486,8 @@
     }
   ],
   "repair": [
-    { "id": "repair_device" }
+    {
+      "id": "repair_device"
+    }
   ]
 }

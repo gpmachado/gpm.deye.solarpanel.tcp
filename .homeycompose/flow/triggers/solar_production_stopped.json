@@ -13,7 +13,16 @@
     "pl": "Produkcja solarna zatrzymana"
   },
   "hint": {
-    "en": "Triggered when the inverter stops producing power (e.g. at sunset or on a fault)."
+    "en": "Triggered when the inverter stops producing power (e.g. at sunset or on a fault).",
+    "nl": "Wordt geactiveerd wanneer de omvormer stopt met produceren (bijv. bij zonsondergang of een storing).",
+    "de": "Wird ausgelöst, wenn der Wechselrichter aufhört zu produzieren (z. B. bei Sonnenuntergang oder einem Fehler).",
+    "fr": "Déclenché quand l'onduleur arrête de produire (par ex. au coucher du soleil ou sur un défaut).",
+    "it": "Attivato quando l'inverter smette di produrre (ad es. al tramonto o per un guasto).",
+    "sv": "Utlöses när växelriktaren slutar producera (t.ex. vid solnedgång eller ett fel).",
+    "no": "Utløses når vekselretteren slutter å produsere (f.eks. ved solnedgang eller en feil).",
+    "es": "Se activa cuando el inversor deja de producir (p. ej. al atardecer o por un fallo).",
+    "da": "Udløses, når inverteren stopper med at producere (f.eks. ved solnedgang eller en fejl).",
+    "pl": "Uruchamiany, gdy falownik przestaje produkować energię (np. o zachodzie słońca lub przy błędzie)."
   },
   "args": [
     {

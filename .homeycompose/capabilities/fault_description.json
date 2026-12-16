@@ -1,7 +1,16 @@
 {
   "type": "string",
   "title": {
-    "en": "Fault / Alarm Detail"
+    "en": "Fault / Alarm Detail",
+    "nl": "Storing / alarm detail",
+    "de": "Fehler / Alarm Details",
+    "fr": "Détail défaut / alarme",
+    "it": "Dettaglio guasto / allarme",
+    "sv": "Fel / larm detalj",
+    "no": "Feil / alarm detalj",
+    "es": "Detalle de fallo / alarma",
+    "da": "Fejl / alarm detalje",
+    "pl": "Szczegóły błędu / alarmu"
   },
   "getable": true,
   "setable": false,

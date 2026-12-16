@@ -13,7 +13,16 @@
     "pl": "Logger przeszedł w tryb offline"
   },
   "hint": {
-    "en": "Triggered when the logger is unreachable for the configured number of minutes. Use this instead of (or alongside) the timeline notification."
+    "en": "Triggered when the logger is unreachable for the configured number of minutes. Use this instead of (or alongside) the timeline notification.",
+    "nl": "Wordt geactiveerd wanneer de logger het ingestelde aantal minuten onbereikbaar is. Gebruik dit in plaats van (of naast) de tijdlijnmelding.",
+    "de": "Wird ausgelöst, wenn der Logger die eingestellte Anzahl Minuten nicht erreichbar ist. Statt (oder zusätzlich zu) der Zeitleisten-Benachrichtigung verwenden.",
+    "fr": "Déclenché quand le logger est injoignable pendant le nombre de minutes configuré. À utiliser à la place de (ou en plus de) la notification de la chronologie.",
+    "it": "Attivato quando il logger non è raggiungibile per il numero di minuti configurato. Usalo al posto della (o insieme alla) notifica nella cronologia.",
+    "sv": "Utlöses när loggern inte går att nå under det inställda antalet minuter. Använd detta i stället för (eller tillsammans med) tidslinjeaviseringen.",
+    "no": "Utløses når loggeren ikke kan nås i det innstilte antallet minutter. Bruk dette i stedet for (eller sammen med) tidslinjevarselet.",
+    "es": "Se activa cuando el logger no responde durante los minutos configurados. Úsalo en lugar de (o junto con) la notificación de la línea de tiempo.",
+    "da": "Udløses, når loggeren ikke kan nås i det indstillede antal minutter. Brug dette i stedet for (eller sammen med) tidslinjenotifikationen.",
+    "pl": "Uruchamiany, gdy logger jest nieosiągalny przez ustawioną liczbę minut. Użyj zamiast (lub obok) powiadomienia na osi czasu."
   },
   "args": [
     {
@@ -26,7 +35,18 @@
     {
       "name": "minutes",
       "type": "number",
-      "title": { "en": "Minutes offline" }
+      "title": {
+        "en": "Minutes offline",
+        "nl": "Minuten offline",
+        "de": "Minuten offline",
+        "fr": "Minutes hors ligne",
+        "it": "Minuti offline",
+        "sv": "Minuter offline",
+        "no": "Minutter frakoblet",
+        "es": "Minutos sin conexión",
+        "da": "Minutter offline",
+        "pl": "Minuty offline"
+      }
     }
   ]
 }

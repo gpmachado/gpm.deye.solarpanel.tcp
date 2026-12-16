@@ -13,7 +13,16 @@
     "pl": "Logger wrócił do trybu online"
   },
   "hint": {
-    "en": "Triggered when the logger responds again after an offline period."
+    "en": "Triggered when the logger responds again after an offline period.",
+    "nl": "Wordt geactiveerd wanneer de logger na een offline periode weer reageert.",
+    "de": "Wird ausgelöst, wenn der Logger nach einer Offline-Phase wieder antwortet.",
+    "fr": "Déclenché quand le logger répond à nouveau après une période hors ligne.",
+    "it": "Attivato quando il logger risponde di nuovo dopo un periodo offline.",
+    "sv": "Utlöses när loggern svarar igen efter en period offline.",
+    "no": "Utløses når loggeren svarer igjen etter en periode frakoblet.",
+    "es": "Se activa cuando el logger vuelve a responder tras un periodo sin conexión.",
+    "da": "Udløses, når loggeren svarer igen efter en periode offline.",
+    "pl": "Uruchamiany, gdy logger znów odpowiada po okresie offline."
   },
   "args": [
     {

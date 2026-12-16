@@ -13,7 +13,16 @@
     "pl": "Połączenie z siecią przywrócone"
   },
   "hint": {
-    "en": "Triggered when the inverter reports grid power has returned (hybrid models only)."
+    "en": "Triggered when the inverter reports grid power has returned (hybrid models only).",
+    "nl": "Wordt geactiveerd wanneer de omvormer meldt dat de netspanning terug is (alleen hybride modellen).",
+    "de": "Wird ausgelöst, wenn der Wechselrichter meldet, dass das Netz wieder da ist (nur Hybridmodelle).",
+    "fr": "Déclenché quand l'onduleur signale le retour du réseau (modèles hybrides uniquement).",
+    "it": "Attivato quando l'inverter segnala il ritorno della rete (solo modelli ibridi).",
+    "sv": "Utlöses när växelriktaren rapporterar att nätet är tillbaka (endast hybridmodeller).",
+    "no": "Utløses når vekselretteren melder at strømmen er tilbake (kun hybridmodeller).",
+    "es": "Se activa cuando el inversor informa de que la red ha vuelto (solo modelos híbridos).",
+    "da": "Udløses, når inverteren melder, at nettet er tilbage (kun hybridmodeller).",
+    "pl": "Uruchamiany, gdy falownik zgłasza powrót sieci (tylko modele hybrydowe)."
   },
   "args": [
     {

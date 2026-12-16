@@ -13,7 +13,16 @@
     "pl": "Dane falownika zaktualizowane"
   },
   "hint": {
-    "en": "Triggered on every successful poll (every 60 s by default). Use tokens to read current values. Note: grid_power token is only populated for string inverters — on hybrid models, grid power is tracked by the Grid Meter device."
+    "en": "Triggered on every successful poll (every 60 s by default). Use tokens to read current values. Note: grid_power token is only populated for string inverters — on hybrid models, grid power is tracked by the Grid Meter device.",
+    "nl": "Wordt bij elke geslaagde uitlezing geactiveerd (standaard elke 60 s). Gebruik de tokens om de actuele waarden te lezen. Let op: het grid_power-token wordt alleen gevuld bij string-omvormers — bij hybride modellen houdt het Grid Meter-apparaat het netvermogen bij.",
+    "de": "Wird bei jeder erfolgreichen Abfrage ausgelöst (standardmäßig alle 60 s). Mit den Tokens lassen sich die aktuellen Werte lesen. Hinweis: Das grid_power-Token ist nur bei String-Wechselrichtern gefüllt — bei Hybridmodellen erfasst das Grid-Meter-Gerät die Netzleistung.",
+    "fr": "Déclenché à chaque lecture réussie (toutes les 60 s par défaut). Utilisez les jetons pour lire les valeurs actuelles. Remarque : le jeton grid_power n'est rempli que pour les onduleurs string — sur les modèles hybrides, la puissance réseau est suivie par l'appareil Grid Meter.",
+    "it": "Attivato a ogni lettura riuscita (ogni 60 s per impostazione predefinita). Usa i token per leggere i valori attuali. Nota: il token grid_power è valorizzato solo per gli inverter string — sui modelli ibridi la potenza di rete è gestita dal dispositivo Grid Meter.",
+    "sv": "Utlöses vid varje lyckad avläsning (var 60:e sekund som standard). Använd taggarna för att läsa aktuella värden. Obs: taggen grid_power fylls bara i för strängväxelriktare — på hybridmodeller följs nätets effekt av Grid Meter-enheten.",
+    "no": "Utløses ved hver vellykket avlesning (hvert 60. sekund som standard). Bruk merkene til å lese gjeldende verdier. Merk: grid_power-merket fylles bare ut for strengvekselrettere — på hybridmodeller følges nettets effekt av Grid Meter-enheten.",
+    "es": "Se activa en cada lectura correcta (cada 60 s por defecto). Usa los tokens para leer los valores actuales. Nota: el token grid_power solo se rellena en inversores string — en los modelos híbridos la potencia de red la registra el dispositivo Grid Meter.",
+    "da": "Udløses ved hver vellykket aflæsning (hvert 60. sekund som standard). Brug tokens til at læse aktuelle værdier. Bemærk: grid_power-token udfyldes kun for streng-invertere — på hybridmodeller følges nettets effekt af Grid Meter-enheden.",
+    "pl": "Uruchamiany przy każdym udanym odczycie (domyślnie co 60 s). Użyj tokenów, aby odczytać bieżące wartości. Uwaga: token grid_power jest wypełniany tylko dla falowników stringowych — w modelach hybrydowych moc sieci śledzi urządzenie Grid Meter."
   },
   "args": [
     {
@@ -26,22 +35,66 @@
     {
       "name": "power",
       "type": "number",
-      "title": { "en": "Power (W)" }
+      "title": {
+        "en": "Power (W)",
+        "nl": "Vermogen (W)",
+        "de": "Leistung (W)",
+        "fr": "Puissance (W)",
+        "it": "Potenza (W)",
+        "sv": "Effekt (W)",
+        "no": "Effekt (W)",
+        "es": "Potencia (W)",
+        "da": "Effekt (W)",
+        "pl": "Moc (W)"
+      }
     },
     {
       "name": "daily_production",
       "type": "number",
-      "title": { "en": "Daily Production (kWh)" }
+      "title": {
+        "en": "Daily Production (kWh)",
+        "nl": "Dagelijkse productie (kWh)",
+        "de": "Tagesproduktion (kWh)",
+        "fr": "Production du jour (kWh)",
+        "it": "Produzione giornaliera (kWh)",
+        "sv": "Daglig produktion (kWh)",
+        "no": "Daglig produksjon (kWh)",
+        "es": "Producción diaria (kWh)",
+        "da": "Daglig produktion (kWh)",
+        "pl": "Produkcja dzienna (kWh)"
+      }
     },
     {
       "name": "battery_soc",
       "type": "number",
-      "title": { "en": "Battery SOC (%)" }
+      "title": {
+        "en": "Battery SOC (%)",
+        "nl": "Accu SOC (%)",
+        "de": "Batterie-SOC (%)",
+        "fr": "SOC batterie (%)",
+        "it": "SOC batteria (%)",
+        "sv": "Batteri SOC (%)",
+        "no": "Batteri SOC (%)",
+        "es": "SOC batería (%)",
+        "da": "Batteri SOC (%)",
+        "pl": "SOC baterii (%)"
+      }
     },
     {
       "name": "grid_power",
       "type": "number",
-      "title": { "en": "Grid Power (W)" }
+      "title": {
+        "en": "Grid Power (W)",
+        "nl": "Netvermogen (W)",
+        "de": "Netzleistung (W)",
+        "fr": "Puissance réseau (W)",
+        "it": "Potenza di rete (W)",
+        "sv": "Näteffekt (W)",
+        "no": "Netteffekt (W)",
+        "es": "Potencia de red (W)",
+        "da": "Neteffekt (W)",
+        "pl": "Moc sieci (W)"
+      }
     }
   ]
 }

@@ -13,7 +13,16 @@
     "pl": "Rozpoczęto import z sieci"
   },
   "hint": {
-    "en": "Triggered when the inverter starts drawing power from the grid (grid meter device)."
+    "en": "Triggered when the inverter starts drawing power from the grid (grid meter device).",
+    "nl": "Wordt geactiveerd wanneer de omvormer stroom van het net begint af te nemen (netmeter-apparaat).",
+    "de": "Wird ausgelöst, wenn der Wechselrichter beginnt, Strom aus dem Netz zu beziehen (Netzzähler-Gerät).",
+    "fr": "Déclenché quand l'onduleur commence à soutirer de l'énergie du réseau (appareil compteur réseau).",
+    "it": "Attivato quando l'inverter inizia a prelevare energia dalla rete (dispositivo contatore di rete).",
+    "sv": "Utlöses när växelriktaren börjar ta effekt från nätet (nätmätarenhet).",
+    "no": "Utløses når vekselretteren begynner å trekke effekt fra nettet (nettmålerenhet).",
+    "es": "Se activa cuando el inversor empieza a tomar energía de la red (dispositivo medidor de red).",
+    "da": "Udløses, når inverteren begynder at trække effekt fra nettet (netmålerenhed).",
+    "pl": "Uruchamiany, gdy falownik zaczyna pobierać energię z sieci (urządzenie licznika sieci)."
   },
   "args": [
     {
@@ -26,7 +35,18 @@
     {
       "name": "power",
       "type": "number",
-      "title": { "en": "Import power (W)" }
+      "title": {
+        "en": "Import power (W)",
+        "nl": "Afnamevermogen (W)",
+        "de": "Bezugsleistung (W)",
+        "fr": "Puissance soutirée (W)",
+        "it": "Potenza prelevata (W)",
+        "sv": "Importeffekt (W)",
+        "no": "Importeffekt (W)",
+        "es": "Potencia importada (W)",
+        "da": "Importeffekt (W)",
+        "pl": "Moc pobierana (W)"
+      }
     }
   ]
 }

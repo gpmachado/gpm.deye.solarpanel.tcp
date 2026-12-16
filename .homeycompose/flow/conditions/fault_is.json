@@ -13,10 +13,28 @@
     "pl": "Usterka !{{jest|nie jest}} ..."
   },
   "titleFormatted": {
-    "en": "Fault !{{is|isn't}} [[fault]]"
+    "en": "Fault !{{is|isn't}} [[fault]]",
+    "nl": "Storing [[fault]] !{{is|is niet}} actief",
+    "de": "Fehler [[fault]] !{{ist|ist nicht}} aktiv",
+    "fr": "Le défaut [[fault]] !{{est|n'est pas}} actif",
+    "it": "Il guasto [[fault]] !{{è|non è}} attivo",
+    "sv": "Felet [[fault]] !{{är|är inte}} aktivt",
+    "no": "Feilen [[fault]] !{{er|er ikke}} aktiv",
+    "es": "El fallo [[fault]] !{{está|no está}} activo",
+    "da": "Fejlen [[fault]] !{{er|er ikke}} aktiv",
+    "pl": "Błąd [[fault]] !{{jest|nie jest}} aktywny"
   },
   "hint": {
-    "en": "Checks whether a specific fault/alarm is currently active. Multiple faults can be active at once — this matches if the chosen one is among them. The suggestion list is filtered to what's possible on the selected device's model (e.g. battery faults are hidden for string/micro inverters)."
+    "en": "Checks whether a specific fault/alarm is currently active. Multiple faults can be active at once — this matches if the chosen one is among them. The suggestion list is filtered to what's possible on the selected device's model (e.g. battery faults are hidden for string/micro inverters).",
+    "nl": "Controleert of een bepaalde storing/alarm nu actief is. Er kunnen meerdere storingen tegelijk actief zijn — dit klopt als de gekozen storing daarbij zit. De suggestielijst toont alleen wat mogelijk is op het model van het gekozen apparaat (accustoringen zijn bijv. verborgen bij string-/micro-omvormers).",
+    "de": "Prüft, ob ein bestimmter Fehler/Alarm gerade aktiv ist. Mehrere Fehler können gleichzeitig aktiv sein — die Bedingung trifft zu, wenn der gewählte darunter ist. Die Vorschlagsliste zeigt nur, was beim Modell des gewählten Geräts möglich ist (z. B. sind Batteriefehler bei String-/Mikro-Wechselrichtern ausgeblendet).",
+    "fr": "Vérifie si un défaut/alarme précis est actif. Plusieurs défauts peuvent être actifs en même temps — la condition est vraie si celui choisi en fait partie. La liste de suggestions ne montre que ce qui est possible sur le modèle de l'appareil choisi (par ex. les défauts batterie sont masqués pour les onduleurs string/micro).",
+    "it": "Verifica se un guasto/allarme specifico è attivo. Possono essere attivi più guasti contemporaneamente — la condizione è vera se quello scelto è tra questi. L'elenco dei suggerimenti mostra solo ciò che è possibile sul modello del dispositivo scelto (ad es. i guasti della batteria sono nascosti per gli inverter string/micro).",
+    "sv": "Kontrollerar om ett visst fel/larm är aktivt just nu. Flera fel kan vara aktiva samtidigt — villkoret stämmer om det valda finns bland dem. Förslagslistan visar bara det som är möjligt för den valda enhetens modell (t.ex. döljs batterifel för sträng-/mikroväxelriktare).",
+    "no": "Sjekker om en bestemt feil/alarm er aktiv nå. Flere feil kan være aktive samtidig — betingelsen stemmer hvis den valgte er blant dem. Forslagslisten viser bare det som er mulig for modellen til valgt enhet (f.eks. skjules batterifeil for streng-/mikrovekselrettere).",
+    "es": "Comprueba si un fallo/alarma concreto está activo. Puede haber varios fallos activos a la vez — la condición se cumple si el elegido está entre ellos. La lista de sugerencias solo muestra lo posible en el modelo del dispositivo elegido (p. ej. los fallos de batería se ocultan en inversores string/micro).",
+    "da": "Tjekker, om en bestemt fejl/alarm er aktiv lige nu. Flere fejl kan være aktive på én gang — betingelsen passer, hvis den valgte er blandt dem. Forslagslisten viser kun det, der er muligt for den valgte enheds model (f.eks. skjules batterifejl for streng-/mikroinvertere).",
+    "pl": "Sprawdza, czy wybrany błąd/alarm jest obecnie aktywny. Kilka błędów może być aktywnych jednocześnie — warunek jest spełniony, jeśli wybrany jest wśród nich. Lista podpowiedzi pokazuje tylko to, co jest możliwe dla modelu wybranego urządzenia (np. błędy baterii są ukryte dla falowników stringowych/mikro)."
   },
   "args": [
     {
@@ -27,8 +45,30 @@
     {
       "type": "autocomplete",
       "name": "fault",
-      "title": { "en": "Fault" },
-      "placeholder": { "en": "Type to search..." }
+      "title": {
+        "en": "Fault",
+        "nl": "Storing",
+        "de": "Fehler",
+        "fr": "Défaut",
+        "it": "Guasto",
+        "sv": "Fel",
+        "no": "Feil",
+        "es": "Fallo",
+        "da": "Fejl",
+        "pl": "Błąd"
+      },
+      "placeholder": {
+        "en": "Type to search...",
+        "nl": "Typ om te zoeken...",
+        "de": "Tippen zum Suchen...",
+        "fr": "Tapez pour rechercher...",
+        "it": "Digita per cercare...",
+        "sv": "Skriv för att söka...",
+        "no": "Skriv for å søke...",
+        "es": "Escribe para buscar...",
+        "da": "Skriv for at søge...",
+        "pl": "Wpisz, aby wyszukać..."
+      }
     }
   ]
 }

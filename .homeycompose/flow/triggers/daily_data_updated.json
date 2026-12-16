@@ -1,10 +1,28 @@
 {
   "id": "daily_data_updated",
   "title": {
-    "en": "Daily data updated"
+    "en": "Daily data updated",
+    "nl": "Dagelijkse gegevens bijgewerkt",
+    "de": "Tagesdaten aktualisiert",
+    "fr": "Données journalières mises à jour",
+    "it": "Dati giornalieri aggiornati",
+    "sv": "Dagliga data uppdaterade",
+    "no": "Daglige data oppdatert",
+    "es": "Datos diarios actualizados",
+    "da": "Daglige data opdateret",
+    "pl": "Zaktualizowano dane dzienne"
   },
   "hint": {
-    "en": "Triggered on every successful poll. Use tokens to read today's accumulated energy values. Sell and buy tokens are only available on hybrid inverters with a CT clamp."
+    "en": "Triggered on every successful poll. Use tokens to read today's accumulated energy values. Sell and buy tokens are only available on hybrid inverters with a CT clamp.",
+    "nl": "Wordt bij elke geslaagde uitlezing geactiveerd. Gebruik de tokens om de energiewaarden van vandaag te lezen. Verkoop- en inkooptokens zijn alleen beschikbaar op hybride omvormers met een CT-klem.",
+    "de": "Wird bei jeder erfolgreichen Abfrage ausgelöst. Mit den Tokens lassen sich die heutigen Energiewerte lesen. Verkaufs- und Bezugs-Tokens gibt es nur bei Hybrid-Wechselrichtern mit CT-Klemme.",
+    "fr": "Déclenché à chaque lecture réussie. Utilisez les jetons pour lire l'énergie cumulée du jour. Les jetons vente et achat ne sont disponibles que sur les onduleurs hybrides avec pince CT.",
+    "it": "Attivato a ogni lettura riuscita. Usa i token per leggere l'energia accumulata di oggi. I token vendita e acquisto sono disponibili solo sugli inverter ibridi con pinza CT.",
+    "sv": "Utlöses vid varje lyckad avläsning. Använd taggarna för att läsa dagens ackumulerade energi. Taggarna för såld och köpt energi finns bara på hybridväxelriktare med CT-klämma.",
+    "no": "Utløses ved hver vellykket avlesning. Bruk merkene til å lese dagens akkumulerte energi. Merkene for solgt og kjøpt energi finnes bare på hybridvekselrettere med CT-klemme.",
+    "es": "Se activa en cada lectura correcta. Usa los tokens para leer la energía acumulada de hoy. Los tokens de venta y compra solo están disponibles en inversores híbridos con pinza CT.",
+    "da": "Udløses ved hver vellykket aflæsning. Brug tokens til at læse dagens akkumulerede energi. Tokens for solgt og købt energi findes kun på hybridinvertere med CT-klemme.",
+    "pl": "Uruchamiany przy każdym udanym odczycie. Użyj tokenów, aby odczytać dzisiejszą zgromadzoną energię. Tokeny sprzedaży i zakupu są dostępne tylko w falownikach hybrydowych z przekładnikiem CT."
   },
   "args": [
     {
@@ -17,22 +35,66 @@
     {
       "name": "daily_production",
       "type": "number",
-      "title": { "en": "Daily Production (kWh)" }
+      "title": {
+        "en": "Daily Production (kWh)",
+        "nl": "Dagelijkse productie (kWh)",
+        "de": "Tagesproduktion (kWh)",
+        "fr": "Production du jour (kWh)",
+        "it": "Produzione giornaliera (kWh)",
+        "sv": "Daglig produktion (kWh)",
+        "no": "Daglig produksjon (kWh)",
+        "es": "Producción diaria (kWh)",
+        "da": "Daglig produktion (kWh)",
+        "pl": "Produkcja dzienna (kWh)"
+      }
     },
     {
       "name": "daily_consumption",
       "type": "number",
-      "title": { "en": "Daily Consumption (kWh)" }
+      "title": {
+        "en": "Daily Consumption (kWh)",
+        "nl": "Dagelijks verbruik (kWh)",
+        "de": "Tagesverbrauch (kWh)",
+        "fr": "Consommation du jour (kWh)",
+        "it": "Consumo giornaliero (kWh)",
+        "sv": "Daglig förbrukning (kWh)",
+        "no": "Daglig forbruk (kWh)",
+        "es": "Consumo diario (kWh)",
+        "da": "Dagligt forbrug (kWh)",
+        "pl": "Zużycie dzienne (kWh)"
+      }
     },
     {
       "name": "daily_sell",
       "type": "number",
-      "title": { "en": "Daily Energy Sell (kWh)" }
+      "title": {
+        "en": "Daily Energy Sell (kWh)",
+        "nl": "Dagelijkse teruglevering (kWh)",
+        "de": "Tageseinspeisung (kWh)",
+        "fr": "Énergie vendue du jour (kWh)",
+        "it": "Energia venduta oggi (kWh)",
+        "sv": "Daglig såld energi (kWh)",
+        "no": "Daglig solgt energi (kWh)",
+        "es": "Energía vendida hoy (kWh)",
+        "da": "Daglig solgt energi (kWh)",
+        "pl": "Energia sprzedana dziś (kWh)"
+      }
     },
     {
       "name": "daily_buy",
       "type": "number",
-      "title": { "en": "Daily Energy Buy (kWh)" }
+      "title": {
+        "en": "Daily Energy Buy (kWh)",
+        "nl": "Dagelijkse inkoop (kWh)",
+        "de": "Tagesbezug (kWh)",
+        "fr": "Énergie achetée du jour (kWh)",
+        "it": "Energia acquistata oggi (kWh)",
+        "sv": "Daglig köpt energi (kWh)",
+        "no": "Daglig kjøpt energi (kWh)",
+        "es": "Energía comprada hoy (kWh)",
+        "da": "Daglig købt energi (kWh)",
+        "pl": "Energia kupiona dziś (kWh)"
+      }
     }
   ]
 }

@@ -13,7 +13,16 @@
     "pl": "Wykryto usterkę/alarm"
   },
   "hint": {
-    "en": "Triggered when the inverter transitions from OK into a fault/alarm state (fires once per new fault, not on every poll while it persists)."
+    "en": "Triggered when the inverter transitions from OK into a fault/alarm state (fires once per new fault, not on every poll while it persists).",
+    "nl": "Wordt geactiveerd wanneer de omvormer van OK naar een storings-/alarmtoestand gaat (één keer per nieuwe storing, niet bij elke uitlezing zolang die aanhoudt).",
+    "de": "Wird ausgelöst, wenn der Wechselrichter von OK in einen Fehler-/Alarmzustand wechselt (einmal pro neuem Fehler, nicht bei jeder Abfrage, solange er anhält).",
+    "fr": "Déclenché quand l'onduleur passe de OK à un état de défaut/alarme (une fois par nouveau défaut, pas à chaque lecture tant qu'il persiste).",
+    "it": "Attivato quando l'inverter passa da OK a uno stato di guasto/allarme (una volta per ogni nuovo guasto, non a ogni lettura finché persiste).",
+    "sv": "Utlöses när växelriktaren går från OK till ett fel-/larmläge (en gång per nytt fel, inte vid varje avläsning så länge det kvarstår).",
+    "no": "Utløses når vekselretteren går fra OK til en feil-/alarmtilstand (én gang per ny feil, ikke ved hver avlesning så lenge den vedvarer).",
+    "es": "Se activa cuando el inversor pasa de OK a un estado de fallo/alarma (una vez por cada fallo nuevo, no en cada lectura mientras persista).",
+    "da": "Udløses, når inverteren skifter fra OK til en fejl-/alarmtilstand (én gang pr. ny fejl, ikke ved hver aflæsning så længe den varer).",
+    "pl": "Uruchamiany, gdy falownik przechodzi ze stanu OK w stan błędu/alarmu (raz na każdy nowy błąd, a nie przy każdym odczycie, dopóki trwa)."
   },
   "args": [
     {
@@ -26,7 +35,18 @@
     {
       "name": "description",
       "type": "string",
-      "title": { "en": "Fault Description" }
+      "title": {
+        "en": "Fault Description",
+        "nl": "Storingsomschrijving",
+        "de": "Fehlerbeschreibung",
+        "fr": "Description du défaut",
+        "it": "Descrizione del guasto",
+        "sv": "Felbeskrivning",
+        "no": "Feilbeskrivelse",
+        "es": "Descripción del fallo",
+        "da": "Fejlbeskrivelse",
+        "pl": "Opis błędu"
+      }
     }
   ]
 }

@@ -13,7 +13,16 @@
     "pl": "Rozpoczęto eksport do sieci"
   },
   "hint": {
-    "en": "Triggered when the inverter starts exporting power to the grid (grid meter device)."
+    "en": "Triggered when the inverter starts exporting power to the grid (grid meter device).",
+    "nl": "Wordt geactiveerd wanneer de omvormer stroom aan het net begint te leveren (netmeter-apparaat).",
+    "de": "Wird ausgelöst, wenn der Wechselrichter beginnt, Strom ins Netz einzuspeisen (Netzzähler-Gerät).",
+    "fr": "Déclenché quand l'onduleur commence à injecter de l'énergie sur le réseau (appareil compteur réseau).",
+    "it": "Attivato quando l'inverter inizia a immettere energia in rete (dispositivo contatore di rete).",
+    "sv": "Utlöses när växelriktaren börjar exportera effekt till nätet (nätmätarenhet).",
+    "no": "Utløses når vekselretteren begynner å eksportere effekt til nettet (nettmålerenhet).",
+    "es": "Se activa cuando el inversor empieza a exportar energía a la red (dispositivo medidor de red).",
+    "da": "Udløses, når inverteren begynder at eksportere effekt til nettet (netmålerenhed).",
+    "pl": "Uruchamiany, gdy falownik zaczyna oddawać energię do sieci (urządzenie licznika sieci)."
   },
   "args": [
     {
@@ -26,7 +35,18 @@
     {
       "name": "power",
       "type": "number",
-      "title": { "en": "Export power (W)" }
+      "title": {
+        "en": "Export power (W)",
+        "nl": "Terugleververmogen (W)",
+        "de": "Einspeiseleistung (W)",
+        "fr": "Puissance injectée (W)",
+        "it": "Potenza immessa (W)",
+        "sv": "Exporteffekt (W)",
+        "no": "Eksporteffekt (W)",
+        "es": "Potencia exportada (W)",
+        "da": "Eksporteffekt (W)",
+        "pl": "Moc oddawana (W)"
+      }
     }
   ]
 }

@@ -13,7 +13,16 @@
     "pl": "Bateria zaczęła się ładować"
   },
   "hint": {
-    "en": "Triggered when the battery transitions from discharging or standby to charging."
+    "en": "Triggered when the battery transitions from discharging or standby to charging.",
+    "nl": "Wordt geactiveerd wanneer de accu overgaat van ontladen of stand-by naar laden.",
+    "de": "Wird ausgelöst, wenn die Batterie von Entladen oder Standby zu Laden wechselt.",
+    "fr": "Déclenché quand la batterie passe de la décharge ou de la veille à la charge.",
+    "it": "Attivato quando la batteria passa dalla scarica o dallo standby alla carica.",
+    "sv": "Utlöses när batteriet går från urladdning eller standby till laddning.",
+    "no": "Utløses når batteriet går fra utlading eller standby til lading.",
+    "es": "Se activa cuando la batería pasa de descarga o reposo a carga.",
+    "da": "Udløses, når batteriet skifter fra afladning eller standby til opladning.",
+    "pl": "Uruchamiany, gdy bateria przechodzi z rozładowywania lub czuwania do ładowania."
   },
   "args": [
     {
@@ -26,7 +35,18 @@
     {
       "name": "soc",
       "type": "number",
-      "title": { "en": "Battery SOC (%)" }
+      "title": {
+        "en": "Battery SOC (%)",
+        "nl": "Accu SOC (%)",
+        "de": "Batterie-SOC (%)",
+        "fr": "SOC batterie (%)",
+        "it": "SOC batteria (%)",
+        "sv": "Batteri SOC (%)",
+        "no": "Batteri SOC (%)",
+        "es": "SOC batería (%)",
+        "da": "Batteri SOC (%)",
+        "pl": "SOC baterii (%)"
+      }
     }
   ]
 }
