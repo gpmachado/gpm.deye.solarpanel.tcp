@@ -467,6 +467,83 @@ def test_v5_skips_replies_to_other_clients():
     assert len({v5.V5Transport("h", 1)._seq for _ in range(20)}) > 1
 
 
+def test_month_energy():
+    from app.lib.solar_summary import MonthEnergy
+    m = MonthEnergy()
+    assert not m.update("2026-12-24", None, 3) and m.value(None) is None   # no reading yet
+    assert m.update("2026-12-24", 1000, 4) and m.value(1000) == 4          # first run: today counts
+    assert not m.update("2026-12-31", 1050, 1) and m.value(1050) == 54
+    assert m.update("2027-01-01", 1050, 0) and m.value(1050) == 0          # new month
+    assert m.previous is None                                              # December was partial
+    m = MonthEnergy(m.as_dict())                                           # app restart
+    assert not m.update("2027-01-31", 1300, 2) and m.value(1300) == 250
+    assert m.update("2027-02-01", 1300, 0) and m.previous == 250           # January was complete
+    assert not m.update(None, 1310, 0) and m.value(1310) == 10             # no date: keep counting
+    for _ in range(4):                                                     # bad low readings
+        assert not m.update("2027-02-02", 5, 0) and m.value(5) == 0
+    assert not m.update("2027-02-02", 1320, 0) and m.value(1320) == 20
+    for _ in range(5):                                                     # real reset
+        m.update("2027-02-03", 5, 0)
+    assert m.value(8) == 3
+    assert m.update("2027-03-01", 40, 0) and m.previous is None            # February was not complete
+    assert m.update("2027-05-01", 90, 0) and m.previous is None            # a month was missed
+    m = MonthEnergy({"month": "2027-12", "start": 10})
+    assert m.update("2028-01-01", 60, 0) and m.previous == 50              # change of year
+
+
+def test_solar_totals():
+    from app.lib.solar_summary import solar_totals
+
+    class Dev:
+        def __init__(self, id, power, today, life, month, available=True):
+            self.id, self.month, self.available = id, month, available
+            self.caps = {"measure_power": power, "meter_power.today": today, "meter_power": life}
+
+        def get_id(self):
+            return self.id
+
+        def get_available(self):
+            return self.available
+
+        def has_capability(self, cap):
+            return cap in self.caps
+
+        def get_capability_value(self, cap):
+            return self.caps[cap]
+
+        def month_energy(self):
+            return self.month
+
+    a = Dev("a", 1295, 1.75, 6785.5, (100, None))
+    b = Dev("b", 1296, 1.5, 7206.25, (50, 200))
+    off = Dev("off", 900, 1.5, 100, (None, None), available=False)
+    assert solar_totals([]) is None and solar_totals([a], "gone") is None
+    assert solar_totals([a, b]) == {"power": 2591, "today": 3.25, "month": 150, "last_month": 200, "total": 13991.75}
+    assert solar_totals([a, b], "b")["power"] == 1296                      # only the chosen one
+    assert solar_totals([a, b, off], "a,off") == {
+        "power": 1295, "today": 3.25, "month": 100, "last_month": None, "total": 6885.5}  # stale power left out
+    assert solar_totals([off])["power"] is None
+
+
+def test_month_starts_with_the_last_reading_of_the_old_month():
+    from app.lib import local_time
+    real_datetime = local_time.datetime
+    try:
+        dev = _fake_deye_device()
+        dev.get_capability_value = lambda cap: dev.caps[cap]
+        _at("2026-12-31T20:00")
+        asyncio.run(dev._update_month())
+        assert dev.store["energyMonth"]["month"] == "2026-12" and round(dev.month_energy()[0], 3) == 45.5
+        _at("2027-01-01T02:59")                          # still December in Sao Paulo
+        asyncio.run(dev._update_month())
+        assert dev.store["energyMonth"]["month"] == "2026-12"
+        _at("2027-01-01T03:01")
+        asyncio.run(dev._update_month())
+        assert dev.store["energyMonth"]["month"] == "2027-01" and dev.month_energy() == (0, None)
+    finally:
+        local_time.datetime = real_datetime
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for t in tests:

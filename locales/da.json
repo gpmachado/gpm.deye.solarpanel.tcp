@@ -52,6 +52,14 @@
       "import": "Import",
       "home": "Hjem",
       "battery": "Batteri"
+    },
+    "solar_summary": {
+      "now": "Nu",
+      "today": "I dag",
+      "month": "Denne måned",
+      "last_month": "Sidste måned",
+      "total": "I alt",
+      "no_device": "Ingen enhed tilføjet endnu"
     }
   }
 }

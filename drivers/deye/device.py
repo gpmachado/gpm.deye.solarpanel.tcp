@@ -31,6 +31,7 @@ from app.lib import shared_poller as _poller_mod
 from app.lib.fault_codes import decode_alert as _decode_alert
 from app.lib import debug
 from app.lib.local_time import local_date, real_tz_name, resolve_tz
+from app.lib.solar_summary import MonthEnergy
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -167,6 +168,7 @@ class DeyeDevice(Device):
     _was_night: bool = False          # last poll's night/day state, for transition logging
     _daily_date: str | None = None    # Homey-local ISO date the daily counters belong to
     _daily_stale: bool = False        # after a midnight reset: inverter still reports yesterday's
+    _month: MonthEnergy | None = None  # energy of the current month (Solar Summary widget)
     _tz_error_logged: bool = False
     _tz_source: str | None = None     # how the local date was last worked out (logged on change)
     _last_heartbeat_at: float = 0.0   # monotonic time of the last routine "poll ok" log line
@@ -838,6 +840,23 @@ class DeyeDevice(Device):
                 await self._set(cap, 0)
         self.log(f"daily energy reset at local midnight, {self._tz_source} — waiting for production")
 
+    async def _update_month(self) -> None:
+        """Keep the lifetime at the start of the month, for the Solar Summary widget."""
+        if self._month is None:
+            self._month = MonthEnergy((self.get_store() or {}).get("energyMonth"))
+
+        def value(cap: str):
+            return self.get_capability_value(cap) if self.has_capability(cap) else None
+
+        if self._month.update(await self._local_date(), value("meter_power"), value("meter_power.today")):
+            await self.set_store_value("energyMonth", self._month.as_dict())
+
+    def month_energy(self) -> tuple[float | None, float | None]:
+        """kWh produced this month (in the first month: since the first run) and last month."""
+        if self._month is None or not self.has_capability("meter_power"):
+            return None, None
+        return self._month.value(self.get_capability_value("meter_power")), self._month.previous
+
     async def _set_daily_stale(self, stale: bool) -> None:
         self._daily_stale = stale
         await self._store_daily()
@@ -864,6 +883,8 @@ class DeyeDevice(Device):
     async def _on_values(self, values: dict | None, error: Exception | None = None) -> None:
         try:
             await self._maybe_reset_daily()
+            if not self._is_battery and not self._is_grid_meter:
+                await self._update_month()
         except Exception as e:
             _LOGGER.debug(f"Daily reset check failed: {e}")
         # Compute sun_times once — shared by both night checks below.

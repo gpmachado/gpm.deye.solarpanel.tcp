@@ -154,5 +154,17 @@
     "no": "Kortere beskrivelse i App Store, oversatt til alle språk. Nye forhåndsvisningsbilder av widgeten.",
     "pl": "Krótszy opis w App Store, przetłumaczony na wszystkie języki. Nowe obrazy podglądu widżetu.",
     "sv": "Kortare beskrivning i App Store, översatt till alla språk. Nya förhandsvisningsbilder av widgeten."
+  },
+  "1.4.26": {
+    "en": "New dashboard widget, Solar Summary: solar power now, energy today and this month, counted from this update in the first month. In its settings you can show last month or the total instead, and choose which inverters to add up. The Energy Summary widget stays as it is.",
+    "da": "Ny dashboard-widget, Soloversigt: soleffekt lige nu, energi i dag og denne måned, i den første måned talt fra denne opdatering. I indstillingerne kan du i stedet vise sidste måned eller totalen og vælge, hvilke invertere der lægges sammen. Widgetten Energioversigt er uændret.",
+    "de": "Neues Dashboard-Widget Solarübersicht: aktuelle Solarleistung, Energie heute und in diesem Monat, im ersten Monat ab diesem Update gezählt. In den Einstellungen kannst du stattdessen den letzten Monat oder die Gesamtenergie anzeigen und wählen, welche Wechselrichter addiert werden. Das Widget Energie Übersicht bleibt unverändert.",
+    "es": "Nuevo widget para el panel, Resumen solar: potencia solar actual, energía de hoy y de este mes, contada desde esta actualización en el primer mes. En sus ajustes puedes mostrar el mes pasado o el total y elegir qué inversores se suman. El widget Resumen Energético sigue igual.",
+    "fr": "Nouveau widget de tableau de bord, Résumé solaire : puissance solaire actuelle, énergie du jour et de ce mois, comptée depuis cette mise à jour le premier mois. Dans ses réglages, vous pouvez afficher le mois dernier ou le total et choisir les onduleurs à additionner. Le widget Résumé Énergétique reste inchangé.",
+    "it": "Nuovo widget per la dashboard, Riepilogo solare: potenza solare attuale, energia di oggi e di questo mese, contata da questo aggiornamento nel primo mese. Nelle impostazioni puoi mostrare il mese scorso o il totale e scegliere quali inverter sommare. Il widget Riepilogo Energetico resta invariato.",
+    "nl": "Nieuwe dashboardwidget Zonne-overzicht: zonnevermogen nu, energie vandaag en deze maand, in de eerste maand geteld vanaf deze update. In de instellingen kun je in plaats daarvan vorige maand of het totaal tonen en kiezen welke omvormers worden opgeteld. De widget Energie Overzicht blijft ongewijzigd.",
+    "no": "Ny dashbordwidget, Soloversikt: soleffekt nå, energi i dag og denne måneden, i den første måneden talt fra denne oppdateringen. I innstillingene kan du vise forrige måned eller totalen i stedet og velge hvilke omformere som legges sammen. Widgeten Energioversikt er uendret.",
+    "pl": "Nowy widżet pulpitu Podsumowanie solarne: bieżąca moc, energia dzisiaj i w tym miesiącu, w pierwszym miesiącu liczona od tej aktualizacji. W ustawieniach możesz zamiast tego pokazać ubiegły miesiąc lub sumę łączną i wybrać, które falowniki sumować. Widżet Podsumowanie Energii pozostaje bez zmian.",
+    "sv": "Ny dashboardwidget, Solöversikt: soleffekt just nu, energi idag och denna månad, under den första månaden räknad från den här uppdateringen. I inställningarna kan du visa förra månaden eller totalen i stället och välja vilka växelriktare som räknas ihop. Widgeten Energiöversikt är oförändrad."
   }
 }

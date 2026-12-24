@@ -8,6 +8,7 @@ from homey.app import App
 from app.drivers.deye.driver import HYBRID_MODELS
 from app.lib import debug
 from app.lib.fault_codes import known_fault_names
+from app.lib.solar_summary import solar_totals
 
 # ── Debug verbosity ───────────────────────────────────────────────────────────
 # True  → every _LOGGER.debug() line (V5 frames, partial responses, trigger and
@@ -92,6 +93,13 @@ class MyApp(App):
             "battery": battery if has_battery else None,
             "battery_soc": battery_soc if has_battery else None,
         }
+
+    def get_solar_totals(self, device_ids: str = "") -> dict[str, float | None] | None:
+        """Data for the Solar Summary widget — see lib/solar_summary.py."""
+        devices = [d for driver_id in ("deye", "sofar")
+                   for d in self.homey.drivers.get_driver(driver_id).get_devices()
+                   if (d.get_setting("device_type") or "inverter") == "inverter"]
+        return solar_totals(devices, device_ids)
 
     def _register_flow_conditions(self):
         """Register run listeners for all condition flow cards."""

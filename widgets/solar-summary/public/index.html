@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--homey-font-family, -apple-system, BlinkMacSystemFont, sans-serif);
+      background: transparent;
+      color: var(--homey-text-color, #111827);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      width: 100%;
+      gap: 8px;
+    }
+
+    .cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 4px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.04);
+      min-height: 72px;
+      min-width: 0;
+    }
+    .homey-dark-mode .cell { background: rgba(255, 255, 255, 0.07); }
+
+    .icon { width: 22px; height: 22px; flex-shrink: 0; color: #94A3B8; }
+    .producing .icon { color: #F59E0B; }
+    .today     .icon { color: #10B981; }
+    .third     .icon { color: #6366F1; }
+
+    .value { font-size: 13px; font-weight: 700; line-height: 1; letter-spacing: -0.3px; white-space: nowrap; }
+    .label { font-size: 9px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.2px; opacity: 0.5; line-height: 1; text-align: center; }
+    .message { opacity: 0.5; font-size: 12px; text-align: center; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <p class="message" id="message" hidden></p>
+  <div class="grid" id="grid" hidden>
+    <div class="cell" id="nowCell">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/>
+      </svg>
+      <span class="value" id="power"></span>
+      <span class="label" data-i18n="now"></span>
+    </div>
+    <div class="cell today">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 21V13M12 21V4M19 21V9"/>
+      </svg>
+      <span class="value" id="today"></span>
+      <span class="label" data-i18n="today"></span>
+    </div>
+    <div class="cell third" id="thirdCell">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+      </svg>
+      <span class="value" id="third"></span>
+      <span class="label" id="thirdLabel"></span>
+    </div>
+  </div>
+
+  <script>
+    const el = (id) => document.getElementById(id);
+
+    // Without a bigUnit the value stays in `unit`, as on an energy bill.
+    function fmt(value, unit, bigUnit) {
+      if (value == null) return '—';
+      const big = bigUnit != null && Math.abs(value) >= 1000;
+      const digits = big ? 2 : (unit === 'W' || Math.abs(value) >= 1000 ? 0 : 1);
+      return (big ? value / 1000 : value).toLocaleString(undefined, {
+        minimumFractionDigits: digits, maximumFractionDigits: digits,
+      }) + ' ' + (big ? bigUnit : unit);
+    }
+
+    function showMessage(text) {
+      el('message').textContent = text;
+      el('message').hidden = false;
+      el('grid').hidden = true;
+    }
+
+    function onHomeyReady(Homey) {
+      const t = (key) => Homey.__('widget.solar_summary.' + key) || key;
+      document.querySelectorAll('[data-i18n]').forEach((e) => { e.textContent = t(e.dataset.i18n); });
+
+      const third = Homey.getSettings().third || 'month';
+      if (third === 'none') {
+        el('thirdCell').hidden = true;
+        el('grid').style.gridTemplateColumns = 'repeat(2, 1fr)';
+      } else {
+        el('thirdLabel').textContent = t(third);
+      }
+      // No device chosen: all of them.
+      const path = '/?devices=' + encodeURIComponent((Homey.getDeviceIds() || []).join(','));
+
+      async function update() {
+        try {
+          const data = await Homey.api('GET', path);
+          if (!data) return showMessage(t('no_device'));
+          el('power').textContent = fmt(data.power, 'W', 'kW');
+          el('today').textContent = fmt(data.today, 'kWh', 'MWh');
+          el('third').textContent = fmt(data[third], 'kWh', third === 'total' ? 'MWh' : null);
+          el('nowCell').classList.toggle('producing', data.power > 0);
+          el('message').hidden = true;
+          el('grid').hidden = false;
+        } catch (err) {
+          console.error('Widget update failed:', err);
+          // Keep the last values on a passing error.
+          if (el('grid').hidden) showMessage('—');
+        }
+      }
+
+      update().then(() => Homey.ready());
+      setInterval(update, 30_000);
+    }
+  </script>
+</body>
+</html>

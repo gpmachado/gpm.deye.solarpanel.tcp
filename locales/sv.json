@@ -52,6 +52,14 @@
       "import": "Import",
       "home": "Hem",
       "battery": "Batteri"
+    },
+    "solar_summary": {
+      "now": "Nu",
+      "today": "Idag",
+      "month": "Denna månad",
+      "last_month": "Förra månaden",
+      "total": "Totalt",
+      "no_device": "Ingen enhet har lagts till än"
     }
   }
 }

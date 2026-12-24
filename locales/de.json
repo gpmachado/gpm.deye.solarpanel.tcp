@@ -52,6 +52,14 @@
       "import": "Bezug",
       "home": "Heim",
       "battery": "Batterie"
+    },
+    "solar_summary": {
+      "now": "Jetzt",
+      "today": "Heute",
+      "month": "Dieser Monat",
+      "last_month": "Letzter Monat",
+      "total": "Gesamt",
+      "no_device": "Noch kein Gerät hinzugefügt"
     }
   }
 }

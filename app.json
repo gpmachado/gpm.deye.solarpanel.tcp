@@ -2063,6 +2063,116 @@
       },
       "id": "energy-summary",
       "settings": []
+    },
+    "solar-summary": {
+      "name": {
+        "en": "Solar Summary",
+        "nl": "Zonne-overzicht",
+        "de": "Solarübersicht",
+        "fr": "Résumé solaire",
+        "it": "Riepilogo solare",
+        "es": "Resumen solar",
+        "da": "Soloversigt",
+        "sv": "Solöversikt",
+        "no": "Soloversikt",
+        "pl": "Podsumowanie solarne"
+      },
+      "height": 100,
+      "devices": {
+        "type": "app",
+        "singular": false,
+        "filter": {
+          "class": "solarpanel"
+        }
+      },
+      "settings": [
+        {
+          "id": "third",
+          "type": "dropdown",
+          "title": {
+            "en": "Third block",
+            "nl": "Derde blok",
+            "de": "Dritter Block",
+            "fr": "Troisième bloc",
+            "it": "Terzo riquadro",
+            "es": "Tercer bloque",
+            "da": "Tredje felt",
+            "sv": "Tredje rutan",
+            "no": "Tredje felt",
+            "pl": "Trzeci blok"
+          },
+          "value": "month",
+          "values": [
+            {
+              "id": "month",
+              "title": {
+                "en": "This month",
+                "nl": "Deze maand",
+                "de": "Dieser Monat",
+                "fr": "Ce mois",
+                "it": "Questo mese",
+                "es": "Este mes",
+                "da": "Denne måned",
+                "sv": "Denna månad",
+                "no": "Denne måneden",
+                "pl": "Ten miesiąc"
+              }
+            },
+            {
+              "id": "last_month",
+              "title": {
+                "en": "Last month",
+                "nl": "Vorige maand",
+                "de": "Letzter Monat",
+                "fr": "Mois dernier",
+                "it": "Mese scorso",
+                "es": "Mes pasado",
+                "da": "Sidste måned",
+                "sv": "Förra månaden",
+                "no": "Forrige måned",
+                "pl": "Ubiegły miesiąc"
+              }
+            },
+            {
+              "id": "total",
+              "title": {
+                "en": "Total",
+                "nl": "Totaal",
+                "de": "Gesamt",
+                "fr": "Total",
+                "it": "Totale",
+                "es": "Total",
+                "da": "I alt",
+                "sv": "Totalt",
+                "no": "Totalt",
+                "pl": "Łącznie"
+              }
+            },
+            {
+              "id": "none",
+              "title": {
+                "en": "Hidden",
+                "nl": "Verborgen",
+                "de": "Ausgeblendet",
+                "fr": "Masqué",
+                "it": "Nascosto",
+                "es": "Oculto",
+                "da": "Skjult",
+                "sv": "Dold",
+                "no": "Skjult",
+                "pl": "Ukryty"
+              }
+            }
+          ]
+        }
+      ],
+      "api": {
+        "getSummary": {
+          "method": "GET",
+          "path": "/"
+        }
+      },
+      "id": "solar-summary"
     }
   },
   "capabilities": {

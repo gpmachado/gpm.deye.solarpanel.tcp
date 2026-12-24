@@ -52,6 +52,14 @@
       "import": "Import",
       "home": "Huis",
       "battery": "Batterij"
+    },
+    "solar_summary": {
+      "now": "Nu",
+      "today": "Vandaag",
+      "month": "Deze maand",
+      "last_month": "Vorige maand",
+      "total": "Totaal",
+      "no_device": "Nog geen apparaat toegevoegd"
     }
   }
 }
