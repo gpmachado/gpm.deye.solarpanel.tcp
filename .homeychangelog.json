@@ -142,5 +142,8 @@
   },
   "1.4.24": {
     "en": "Translations: Flow card hints, tags and device settings are now in all 10 languages, using the same terms as the Homey app. The App Store description is updated and translated."
+  },
+  "1.4.25": {
+    "en": "Shorter App Store description, translated into all languages. New widget preview images"
   }
 }
