@@ -57,6 +57,7 @@ lib/
   v5_transport.py               SolarmanV5 framing over raw TCP (built-in, no external library)
   solarman_client.py            Async client — loads register definition, drives v5_transport
   shared_poller.py              One TCP connection shared across all devices per logger serial
+  hybrid_units.py               Detects single-phase hybrids that report in 10 W / 0.1 A
   parser.py                     Register value decoder (rules 1–10, adapted from ha-solarman)
   capability_map.py             Maps sensor names to Homey capability IDs
 drivers/

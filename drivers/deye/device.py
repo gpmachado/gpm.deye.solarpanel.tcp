@@ -719,11 +719,24 @@ class DeyeDevice(Device):
         new = new or {}
         serial = _to_int(new["loggerSerial"], 0) if "loggerSerial" in new else self._safe_int("loggerSerial", 0)
         poller = _poller_mod.get_or_create(serial, **self._poller_cfg(new))
+        poller.units.restore((self.get_store() or {}).get("coarseUnits"))
+        self._units = poller.units
         poller.subscribe(self._on_values)
         self.log(f"Subscribed to SharedPoller serial={serial}")
 
     def _detach_poller(self) -> None:
         _poller_mod.release_callback(self._on_values)
+
+    async def _store_units(self) -> None:
+        """Remember 10x units (lib/hybrid_units.py) so a restart reads them right from
+        the first poll — at night the readings may be too small to tell again."""
+        units = getattr(self, "_units", None)
+        if units is None:
+            return
+        coarse = sorted(units.coarse)
+        if coarse != sorted((self.get_store() or {}).get("coarseUnits") or []):
+            await self.set_store_value("coarseUnits", coarse)
+            self.log(f"inverter reports in 10x units: {', '.join(coarse) or 'none'}")
 
     # ── Value handler ─────────────────────────────────────────────────────────
 
@@ -928,6 +941,10 @@ class DeyeDevice(Device):
 
         values = _with_phase_total(values)
         self._last_values = values
+        try:
+            await self._store_units()
+        except Exception as e:
+            _LOGGER.debug(f"Storing units failed: {e}")
 
         for sensor_name, cap_id in self._sensor_cap_map.items():
             # sensor_cap_map is pre-filtered per device type in _build_sensor_map

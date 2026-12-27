@@ -109,6 +109,87 @@ def test_three_phase_out_of_range_value_does_not_drop_the_poll():
         assert (values["Total Production"], values["Battery SOC"], values["Grid Frequency"]) == (1000, 50, 50)
 
 
+# Real readings from maxbanton/hass-deye-local's tests (MIT). The 10K reports grid and
+# load in 10 W and battery current in 0.1 A; the 6K uses the documented units.
+HYBRID_10K = {150: 2132, 160: 1856, 169: 385, 172: 385, 175: 63900, 178: 221,
+              183: 5452, 190: 64129, 191: 65278}
+HYBRID_6K = {150: 2274, 160: 140, 167: 32, 169: 32, 170: 43, 172: 43, 175: 65495, 178: 0,
+             183: 5355, 190: 65492, 191: 65452}
+
+
+def test_hybrid_10x_units():
+    from app.lib.hybrid_units import UnitDetector
+    d = load_definition("deye_hybrid")
+    raw = parse(d, HYBRID_10K)
+    units = UnitDetector()
+    # Three polls in a row must agree before anything changes.
+    assert [units.apply(dict(raw))["Total Grid Power"] for _ in range(3)] == [385, 385, 3850]
+    v = units.apply(dict(raw))
+    assert (v["Total Load Power"], v["Total Power"], v["Battery Power"]) == (2210, -1636, -1407)
+    assert v["Battery Current"] == -25.8                      # -1407 W / 54.5 V
+    # After a restart the stored units apply from the first poll, also at low power.
+    again = UnitDetector()
+    again.restore(sorted(units.coarse))
+    assert again.apply({"Total Grid Power": 12, "Total Load Power": 12, "Total Power": 0})["Total Grid Power"] == 120
+
+    # Documented units stay as they are: idle, and at 3 kW.
+    busy = {"Total Grid Power": -1000, "Total Load Power": 2000, "Total Power": 3000,
+            "Battery Voltage": 52.0, "Battery Power": 1040, "Battery Current": 20.0}
+    for values in (parse(d, HYBRID_6K), busy):
+        units = UnitDetector()
+        for _ in range(5):
+            assert units.apply(dict(values)) == values and not units.coarse
+    # Loads wired before the inverter: the balance alone would look like 10 W units,
+    # the inverter's own grid port shows it isn't.
+    upstream = {"Total Grid Power": -200, "Total Load Power": 300, "Total Power": 5000,
+                "Internal CT L1 Power": -4700, "Grid Voltage L1": 230.0, "Grid Current L1": -20.5}
+    units = UnitDetector()
+    for _ in range(5):
+        assert units.apply(dict(upstream)) == upstream
+    units.restore(["power"])          # too late: this run has its own readings
+    assert not units.coarse
+    # A wrong stored unit corrects itself.
+    wrong = UnitDetector()
+    wrong.restore(["power"])
+    for _ in range(3):
+        out = wrong.apply(dict(busy))
+    assert out == busy
+
+
+def test_10x_units_survive_a_restart():
+    from app.lib.hybrid_units import UnitDetector
+    dev = _fake_deye_device("deye_hybrid")
+    dev._units = UnitDetector()
+    asyncio.run(dev._store_units())
+    assert dev.logs == [] and "coarseUnits" not in dev.store
+    dev._units.coarse.add("power")
+    asyncio.run(dev._store_units())
+    asyncio.run(dev._store_units())
+    assert dev.store["coarseUnits"] == ["power"] and len(dev.logs) == 1
+
+
+def test_poller_scales_only_deye_hybrid():
+    from app.lib.shared_poller import SharedPoller
+    raw = parse(load_definition("deye_hybrid"), HYBRID_10K)
+    for model, want in (("deye_hybrid", 3850), ("deye_sg04lp3", 385)):
+        got = []
+
+        class Client:
+            async def read_all(self):
+                return dict(raw)
+
+        async def cb(values, error):
+            got.append(values["Total Grid Power"])
+
+        async def run():
+            p = SharedPoller(1)
+            p._model, p._client, p._subscribers = model, Client(), [cb]
+            for _ in range(3):
+                await p._poll()
+        asyncio.run(run())
+        assert got[-1] == want, model
+
+
 def test_device_type_register_picks_hv():
     # 0x0000 = 6 on a SUN-20K-SG01HP3 (forum #36); 2 on a string inverter.
     for hv in (0x0006, 0x0007, 0x0008, 0x0600, 0x0601):

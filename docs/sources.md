@@ -32,6 +32,7 @@ maps is only allowed under each project's license, with attribution in
 | [kellerza/sunsynk](https://github.com/kellerza/sunsynk) | Apache-2.0 | Deye / Sunsynk single- and three-phase register definitions (Python) | Good second opinion for Deye hybrid registers and signs. |
 | [jlopez77/DeyeInverterHA](https://github.com/jlopez77/DeyeInverterHA) | MIT | Deye hybrids and clones (TurboEnergy…) | |
 | [Developer089/deye-modbus-ha](https://github.com/Developer089/deye-modbus-ha) | MIT | Deye 3-phase hybrids SG04LP3 / SG05LP3 (incl. 12K SG05) over Modbus TCP | Useful for `deye_sg04lp3.json`. |
+| [maxbanton/hass-deye-local](https://github.com/maxbanton/hass-deye-local) | MIT | Deye 1- and 3-phase hybrids over Bluetooth (WiBLE logger) | Real register readings in its tests; origin of the 10x unit detection in `lib/hybrid_units.py`. |
 | [solarmanpv/homeassistant-solarman](https://github.com/solarmanpv/homeassistant-solarman) | **none** | Solarman | No license = all rights reserved: read for reference only, do not copy code or maps. |
 
 Adding a profile: get a register dump and the inverter display values from a user

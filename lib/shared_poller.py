@@ -9,6 +9,7 @@ import logging
 import os
 
 from app.lib import debug
+from app.lib.hybrid_units import UnitDetector
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -71,6 +72,7 @@ class SharedPoller:
         self._client = None
         self._subscribers: list = []
         self._task: asyncio.Task | None = None
+        self.units = UnitDetector()  # 10x readings, deye_hybrid only
         self.lock = asyncio.Lock()  # held during each poll and by exclusive()
 
     def reconfigure(self, *, host: str, port: int, slave_id: int,
@@ -160,6 +162,8 @@ class SharedPoller:
                 # or JSON parse errors don't escape and kill the background task.
                 self._client = self._build_client()
             values = await self._client.read_all()
+            if self._model == "deye_hybrid":
+                values = self.units.apply(values)
         except Exception as e:
             # Debug, not warning: a PV-powered logger fails every poll all night, and
             # lib/debug.py sends every warning to the ~100-line diagnostic report. The
