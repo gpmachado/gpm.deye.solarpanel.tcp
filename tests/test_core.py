@@ -96,6 +96,19 @@ def test_hv_profile_differs_from_lv_only_in_hv_scales():
     assert load_definition("deye_sg04lp3")["requests"] == load_definition("deye_sg01hp3")["requests"]
 
 
+def test_three_phase_out_of_range_value_does_not_drop_the_poll():
+    # A sunny day on a 20 kW unit passes 100 kWh and a battery in a cold garage goes
+    # below 1 °C: both are real readings. Garbage (or no battery: raw 0 = -100 °C)
+    # drops only that value, never the rest of the dataset.
+    for model in ("deye_sg04lp3", "deye_sg01hp3"):
+        d = load_definition(model)
+        values = parse(d, {529: 1505, 534: 10000, 586: 950, 588: 50})
+        assert values["Daily Production"] == 150.5 and values["Battery Temperature"] == -5, model
+        values = parse(d, {529: 0xFFFF, 534: 10000, 586: 0, 588: 50, 609: 5000})
+        assert "Daily Production" not in values and "Battery Temperature" not in values, model
+        assert (values["Total Production"], values["Battery SOC"], values["Grid Frequency"]) == (1000, 50, 50)
+
+
 def test_device_type_register_picks_hv():
     # 0x0000 = 6 on a SUN-20K-SG01HP3 (forum #36); 2 on a string inverter.
     for hv in (0x0006, 0x0007, 0x0008, 0x0600, 0x0601):
