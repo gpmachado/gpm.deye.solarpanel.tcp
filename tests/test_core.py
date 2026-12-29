@@ -557,6 +557,45 @@ def test_v5_skips_replies_to_other_clients():
                             + reply(1, [333, 336]))
         return await t.read_holding_registers(622, 2)
     assert asyncio.run(run()) == [333, 336]
+
+    # Issue #11: another client's reply that carries our sequence number by chance.
+    def rtu(*b):
+        r = bytes(b)
+        return r + struct.pack("<H", v5._crc16_modbus(r))
+
+    def raw(seq, modbus):
+        f = bytearray(reply(seq, []))
+        f[25:-2] = modbus
+        f[1:3] = struct.pack("<H", len(f) - 13)
+        f[-2] = v5._v5_checksum(f)
+        return bytes(f)
+
+    async def ask(frames, **kw):
+        t = v5.V5Transport("h", 1, timeout=0.05, **kw)
+        t._seq = 0
+        t._reader = asyncio.StreamReader()
+        t._writer = Writer()
+        t._reader.feed_data(b"".join(frames))
+        return await t.read_holding_registers(622, 3)
+    ours = reply(1, [333, 336, 339])
+    too_long = reply(1, [9] * 120)
+    wrong_slave = raw(1, rtu(2, 3, 6, 0, 9, 0, 9, 0, 9))
+    wrong_fc = raw(1, rtu(1, 4, 6, 0, 9, 0, 9, 0, 9))
+    for stray in (too_long, wrong_slave, wrong_fc):
+        assert asyncio.run(ask([stray, ours])) == [333, 336, 339]
+    # A shorter reply: a real partial answer on some loggers, a stray on others.
+    short = reply(1, [244, 6286])
+    assert asyncio.run(ask([short, ours])) == [244, 6286]
+    assert asyncio.run(ask([short, ours], exact_replies=True)) == [333, 336, 339]
+    # An exception reply is still reported at once, not waited out.
+    try:
+        asyncio.run(ask([raw(1, rtu(1, 0x83, 2)), ours], exact_replies=True))
+        raise AssertionError("no error")
+    except ValueError as e:
+        assert "exception" in str(e)
+    # The profile decides.
+    assert load_definition("deye_sg01hp3").get("exact_replies") is True
+    assert "exact_replies" not in load_definition("deye_sg04lp3")
     # The start sequence is random, so two connections rarely share numbers.
     assert len({v5.V5Transport("h", 1)._seq for _ in range(20)}) > 1
 

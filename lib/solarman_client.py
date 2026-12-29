@@ -58,6 +58,7 @@ class SolarmanClient:
             port=self._port,
             slave=self._slave_id,
             timeout=8.0,
+            exact_replies=bool((self._parameter_definition or {}).get("exact_replies")),
         )
         await self._modbus.connect()
 

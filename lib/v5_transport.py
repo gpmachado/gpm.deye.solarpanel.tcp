@@ -162,12 +162,16 @@ class V5Transport:
         port: int = 8899,
         slave: int = 1,
         timeout: float = 8.0,
+        exact_replies: bool = False,
     ) -> None:
         self.host    = host
         self.serial  = serial
         self.port    = port
         self.slave   = slave
         self.timeout = timeout
+        # True: a reply with fewer registers than requested isn't ours either. Off by
+        # default, some loggers really answer in parts.
+        self.exact_replies = exact_replies
 
         # Random start, like pysolarmanv5: every connection starting at 1 made our
         # sequence numbers match another client's replies far more often than 1/256.
@@ -219,21 +223,23 @@ class V5Transport:
         await asyncio.wait_for(self._writer.drain(), timeout=self.timeout)
 
         # Read full V5 response frame (ours: replies to other clients are skipped)
-        response = await self._read_v5_frame(seq)
+        response = await self._read_v5_frame(seq, fc, count)
         modbus_resp = _parse_v5_response(response, seq)
         regs = _parse_modbus_registers(modbus_resp, count)
         _LOGGER.debug("read fc=%d [0x%04X-0x%04X] %d regs -> %d regs (seq %d)",
                       fc, start, start + count - 1, count, len(regs), seq)
         return regs
 
-    async def _read_v5_frame(self, seq: int) -> bytes:
+    async def _read_v5_frame(self, seq: int, fc: int, count: int) -> bytes:
         """Read the V5 data frame that answers request `seq`.
 
         Skips frames that aren't ours: heartbeats and other control codes, and data
         replies with another sequence number. An LSW3 stick passes the replies to
         other clients (e.g. the Solarman cloud) to every open connection; treating
         those as errors cost a reconnect and 3 s per frame, and three in a row
-        failed the whole poll — 1.5-4.5 min stalls on a SUN-20K-SG01HP3 (issue #9)."""
+        failed the whole poll — 1.5-4.5 min stalls on a SUN-20K-SG01HP3 (issue #9).
+        The sequence number is one byte, so another client's reply can carry ours by
+        chance: the reply must also fit the request (issue #11)."""
         for _ in range(_MAX_STRAY_FRAMES):
             # Read fixed-size header (11 bytes)
             header = await asyncio.wait_for(
@@ -258,11 +264,27 @@ class V5Transport:
                 _LOGGER.debug("V5Transport: skipped reply seq %d (waiting for %d)",
                               frame[5], seq & 0xFF)
                 continue
+            if not self._reply_fits(frame[25:-2], fc, count):
+                _LOGGER.debug("V5Transport: skipped reply seq %d that doesn't fit the "
+                              "request (fc %d, %d regs)", frame[5], fc, count)
+                continue
             return frame
 
         raise TimeoutError(f"No V5 reply for seq {seq & 0xFF} in {_MAX_STRAY_FRAMES} frames")
 
     # ── helpers ───────────────────────────────────────────────────────────────
+
+    def _reply_fits(self, modbus: bytes, fc: int, count: int) -> bool:
+        """True if a Modbus reply can be the answer to our request (slave, function
+        code, number of registers). Damaged replies pass: the parser reports those."""
+        if len(modbus) < 5:
+            return True
+        if modbus[0] != self.slave or modbus[1] & 0x7F != fc:
+            return False
+        if modbus[1] & 0x80:      # exception reply: no registers to count
+            return True
+        regs = modbus[2] // 2
+        return regs == count if self.exact_replies else regs <= count
 
     def _next_seq(self) -> int:
         self._seq = (self._seq + 1) & 0xFF
