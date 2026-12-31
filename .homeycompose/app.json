@@ -1,6 +1,6 @@
 {
   "id": "gpm.deye.solarpanel.tcp",
-  "version": "1.4.26",
+  "version": "1.4.27",
   "compatibility": ">=13.0.0",
   "sdk": 3,
   "runtime": "python",
