@@ -171,23 +171,25 @@ def test_10x_units_survive_a_restart():
 def test_poller_scales_only_deye_hybrid():
     from app.lib.shared_poller import SharedPoller
     raw = parse(load_definition("deye_hybrid"), HYBRID_10K)
-    for model, want in (("deye_hybrid", 3850), ("deye_sg04lp3", 385)):
-        got = []
 
-        class Client:
-            async def read_all(self):
-                return dict(raw)
+    class Client:
+        async def read_all(self):
+            return dict(raw)
+
+    async def run(model):
+        got = []
 
         async def cb(values, error):
             got.append(values["Total Grid Power"])
 
-        async def run():
-            p = SharedPoller(1)
-            p._model, p._client, p._subscribers = model, Client(), [cb]
-            for _ in range(3):
-                await p._poll()
-        asyncio.run(run())
-        assert got[-1] == want, model
+        p = SharedPoller(1)
+        p._model, p._client, p._subscribers = model, Client(), [cb]
+        for _ in range(3):
+            await p._poll()
+        return got[-1]
+
+    assert asyncio.run(run("deye_hybrid")) == 3850
+    assert asyncio.run(run("deye_sg04lp3")) == 385
 
 
 def test_device_type_register_picks_hv():
