@@ -33,7 +33,7 @@ DEYE_MODELS: dict[str, str] = {
     "deye_micro":       "Deye Microinverter (4 MPPT) — SUN-M/SUN2000G3",
     "deye_string":      "Deye String Inverter (2/4 MPPT)",
     "deye_hybrid":      "Deye Hybrid (Battery + 2 MPPT)",
-    "deye_sg04lp3":     "Deye SG04LP3 Hybrid 3-phase — SUN-8/10/12K",
+    "deye_sg04lp3":     "Deye SG04LP3 / SG05LP3 Hybrid 3-phase",
     "deye_sg01hp3":     "Deye SG01HP3 Hybrid 3-phase HV — SUN-5…25K-SG01HP3",
 }
 

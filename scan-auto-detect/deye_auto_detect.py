@@ -30,7 +30,7 @@ MODELS = {
     "deye_hybrid": "Hybrid (Battery + 2 MPPT)",
     "deye_micro": "Microinverter (4 MPPT) - SUN-M/SUN2000G3",
     "deye_micro_2mppt": "Microinverter (2 MPPT) - SUN600G3/SUN800G3/SUN1000G3",
-    "deye_sg04lp3": "Hybrid 3-phase - SG04LP3",
+    "deye_sg04lp3": "Hybrid 3-phase - SG04LP3 / SG05LP3",
     "deye_sg01hp3": "Hybrid 3-phase HV - SG01HP3",
 }
 
