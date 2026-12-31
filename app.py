@@ -101,6 +101,10 @@ class MyApp(App):
                    if (d.get_setting("device_type") or "inverter") == "inverter"]
         return solar_totals(devices, device_ids)
 
+    def log_widget_error(self, widget: str, message: Any) -> None:
+        """An error reported by a widget page, so it ends up in the app log."""
+        self.error(f"widget {widget}: {str(message)[:200]}")
+
     def _register_flow_conditions(self):
         """Register run listeners for all condition flow cards."""
 

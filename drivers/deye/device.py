@@ -134,6 +134,21 @@ def _grid_available_from(values: dict, was_available: bool,
         return True
     return was_available
 
+
+_GRID_FLOW_MIN_W = 10.0   # above this, power is really flowing in or out
+
+
+def _grid_flow(power: float, prev: str | None) -> str:
+    """Grid direction from the meter power (+ = import): import, export or idle.
+    A direction starts above 10 W and lasts until the power reaches zero or turns
+    around, so a reading that wobbles near 10 W doesn't start it again and again."""
+    if power > _GRID_FLOW_MIN_W or (power > 0 and prev == "import"):
+        return "import"
+    if power < -_GRID_FLOW_MIN_W or (power < 0 and prev == "export"):
+        return "export"
+    return "idle"
+
+
 _INVERTER_PHASE_POWER = ("Inverter L1 Power", "Inverter L2 Power", "Inverter L3 Power")
 
 
@@ -162,7 +177,7 @@ class DeyeDevice(Device):
     _is_unavailable: bool = False
     _notification_sent: bool = False  # offline notification already sent this outage
     _prev_charging_state: str | None = None   # battery: last known charging state
-    _prev_grid_exporting: bool | None = None  # grid meter: last known export direction
+    _prev_grid_flow: str | None = None        # grid meter: import / export / idle
     _had_fault: bool | None = None            # None = first poll, state not yet known
     _sun_cache: tuple | None = None   # (cache_date, sunrise_utc, sunset_utc)
     _was_night: bool = False          # last poll's night/day state, for transition logging
@@ -1271,13 +1286,12 @@ class DeyeDevice(Device):
         grid_pwr = self.get_capability_value("measure_power")
         if grid_pwr is None:
             return
-        is_exporting = float(grid_pwr) < -10  # 10 W deadband
-        if self._prev_grid_exporting is not None:
-            if is_exporting and not self._prev_grid_exporting:
-                await self._trigger("grid_export_started", {"power": abs(float(grid_pwr))})
-            elif not is_exporting and self._prev_grid_exporting:
-                await self._trigger("grid_import_started", {"power": float(grid_pwr)})
-        self._prev_grid_exporting = is_exporting
+        power = float(grid_pwr)
+        prev, self._prev_grid_flow = self._prev_grid_flow, _grid_flow(power, self._prev_grid_flow)
+        # First poll after startup: record the state silently.
+        if prev is None or self._prev_grid_flow in (prev, "idle"):
+            return
+        await self._trigger(f"grid_{self._prev_grid_flow}_started", {"power": abs(power)})
 
     async def _fire_data_updated_trigger(self, values: dict, power: float) -> None:
         """Fires every successful poll with current values as tokens."""

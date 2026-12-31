@@ -95,6 +95,11 @@
       el('grid').hidden = true;
     }
 
+    // Errors go to the app log. If the app can't be reached, there is nowhere to log.
+    function logError(err) {
+      Homey.api('POST', '/log', { message: String((err && err.message) || err) }).catch(() => {});
+    }
+
     function onHomeyReady(Homey) {
       const t = (key) => Homey.__('widget.solar_summary.' + key) || key;
       document.querySelectorAll('[data-i18n]').forEach((e) => { e.textContent = t(e.dataset.i18n); });
@@ -120,7 +125,7 @@
           el('message').hidden = true;
           el('grid').hidden = false;
         } catch (err) {
-          console.error('Widget update failed:', err);
+          logError(err);
           // Keep the last values on a passing error.
           if (el('grid').hidden) showMessage('—');
         }

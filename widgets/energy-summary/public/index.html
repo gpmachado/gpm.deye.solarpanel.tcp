@@ -165,6 +165,11 @@
       return Homey.__('widget.energy_summary.' + key) || key;
     }
 
+    // Errors go to the app log. If the app can't be reached, there is nowhere to log.
+    function logError(err) {
+      Homey.api('POST', '/log', { message: String((err && err.message) || err) }).catch(() => {});
+    }
+
     async function onHomeyReady(Homey) {
       try {
         const data = await Homey.api('GET', '/');
@@ -174,7 +179,7 @@
           render(data);
         }
       } catch (err) {
-        console.error('Widget update failed:', err);
+        logError(err);
         document.getElementById('grid').innerHTML = '<span style="opacity:.4;font-size:12px">Error: ' + err.message + '</span>';
       }
 
@@ -185,7 +190,7 @@
           const data = await Homey.api('GET', '/');
           if (data) render(data);
         } catch (err) {
-          console.error('Widget poll failed:', err);
+          logError(err);
         }
       }, 30_000);
     }

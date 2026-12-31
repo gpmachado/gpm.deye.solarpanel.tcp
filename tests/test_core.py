@@ -525,6 +525,33 @@ def test_grid_lost_from_phase_voltages():
     assert _grid_available_from(cut, True, use_voltage=False) is None   # e.g. SOFAR
 
 
+def test_grid_import_and_export_triggers():
+    # App review, guideline 1.9: import must fire only on a positive reading, and also
+    # when it starts from zero.
+    dev = _fake_deye_device("deye_hybrid")
+    dev._is_grid_meter = True
+    fired = []
+
+    async def trigger(card, tokens):
+        fired.append((card, tokens["power"]))
+    dev._trigger = trigger
+
+    def poll(*powers):
+        fired.clear()
+        for p in powers:
+            dev.get_capability_value = lambda cap, p=p: p
+            asyncio.run(dev._fire_grid_meter_triggers())
+        return list(fired)
+
+    assert poll(-500) == []                                      # first poll is silent
+    assert poll(0) == [] and poll(-5) == []                      # export ends: not an import
+    assert poll(300) == [("grid_import_started", 300)]           # import from zero
+    assert poll(8, 12, 9, 400) == []                             # wobble near 10 W
+    assert poll(0, 250) == [("grid_import_started", 250)]
+    assert poll(-600) == [("grid_export_started", 600)]
+    assert poll(200) == [("grid_import_started", 200)]           # straight from export
+
+
 def test_v5_skips_replies_to_other_clients():
     # Issue #9 diagnostics: "V5 sequence mismatch: got 215 expected 1" — the stick
     # hands our connection a reply meant for another client. Skip it, don't fail.

@@ -16,6 +16,10 @@
     "getSummary": {
       "method": "GET",
       "path": "/"
+    },
+    "logError": {
+      "method": "POST",
+      "path": "/log"
     }
   }
 }

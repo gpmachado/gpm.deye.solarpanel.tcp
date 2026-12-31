@@ -13,16 +13,16 @@
     "en": "Deye Inverter (Local)"
   },
   "description": {
-    "en": "Local integration for Deye inverters using Solarman V5 protocol (port 8899)",
-    "nl": "Lokale integratie voor Deye-omvormers via Solarman V5-protocol (poort 8899)",
-    "de": "Lokale Integration für Deye-Wechselrichter über Solarman V5-Protokoll (Port 8899)",
-    "fr": "Intégration locale pour onduleurs Deye via le protocole Solarman V5 (port 8899)",
-    "it": "Integrazione locale per inverter Deye tramite protocollo Solarman V5 (porta 8899)",
-    "sv": "Lokal integration för Deye-växelriktare via Solarman V5-protokoll (port 8899)",
-    "no": "Lokal integrasjon for Deye-vekselrettere via Solarman V5-protokoll (port 8899)",
-    "es": "Integración local para inversores Deye mediante protocolo Solarman V5 (puerto 8899)",
-    "da": "Lokal integration til Deye-invertere via Solarman V5-protokol (port 8899)",
-    "pl": "Lokalna integracja dla falowników Deye przez protokół Solarman V5 (port 8899)"
+    "en": "Let your home make the most of every sunny hour",
+    "nl": "Laat je huis elk zonnig uur optimaal benutten",
+    "de": "Lass dein Zuhause jede Sonnenstunde optimal nutzen",
+    "fr": "Laissez votre maison profiter de chaque heure de soleil",
+    "it": "Fai sfruttare alla tua casa ogni ora di sole",
+    "sv": "Låt ditt hem ta vara på varje soltimme",
+    "no": "La hjemmet ditt utnytte hver soltime",
+    "es": "Deja que tu hogar aproveche cada hora de sol",
+    "da": "Lad dit hjem få mest muligt ud af hver solskinstime",
+    "pl": "Niech Twój dom w pełni wykorzysta każdą słoneczną godzinę"
   },
   "category": [
     "energy"
@@ -2059,6 +2059,10 @@
         "getSummary": {
           "method": "GET",
           "path": "/"
+        },
+        "logError": {
+          "method": "POST",
+          "path": "/log"
         }
       },
       "id": "energy-summary",
@@ -2170,6 +2174,10 @@
         "getSummary": {
           "method": "GET",
           "path": "/"
+        },
+        "logError": {
+          "method": "POST",
+          "path": "/log"
         }
       },
       "id": "solar-summary"
